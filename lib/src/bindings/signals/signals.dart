@@ -1,4 +1,44 @@
-import '../../services/companion_api.dart';
+import 'dart:async';
+import '../../../services/companion_api.dart';
+import '../../../utils/rinf_stub.dart';
+
+enum RebootMode { normal, bootloader, recovery, fastboot, powerOff }
+
+enum AdbBriefState {
+  device,
+  offline,
+  unauthorized,
+  bootloader,
+  recovery,
+  noPermissions,
+  sideload,
+  authorizing,
+  unknown,
+}
+
+enum AdbCommandKind {
+  connectTo,
+  disconnect,
+  launchApp,
+  forceStopApp,
+  uninstallPackage,
+  wirelessAdbEnable,
+  wirelessAdbDisable,
+  guardianPause,
+  guardianResume,
+  proximityEnable,
+  proximityDisable,
+  refreshDevice,
+  refreshPackages,
+  storageConnectionSet,
+}
+
+class BatteryDumpResponse {
+  final String dump;
+  const BatteryDumpResponse({this.dump = ''});
+  static Stream<RustSignalPack<BatteryDumpResponse>> get rustSignalStream =>
+      const Stream.empty();
+}
 
 sealed class AdbCommand {
   const AdbCommand();
@@ -14,8 +54,13 @@ class AdbCommandDisconnect extends AdbCommand {
 }
 
 class AdbCommandLaunchApp extends AdbCommand {
-  final String packageName;
-  const AdbCommandLaunchApp({required this.packageName});
+  final String value;
+  const AdbCommandLaunchApp({required this.value});
+}
+
+class AdbCommandForceStopApp extends AdbCommand {
+  final String value;
+  const AdbCommandForceStopApp({required this.value});
 }
 
 class AdbCommandUninstallPackage extends AdbCommand {
@@ -31,29 +76,41 @@ class AdbCommandRefreshDevice extends AdbCommand {
   const AdbCommandRefreshDevice();
 }
 
-class AdbCommandWirelessAdbEnable extends AdbCommand {
-  const AdbCommandWirelessAdbEnable();
+class AdbCommandRefreshPackages extends AdbCommand {
+  const AdbCommandRefreshPackages();
 }
 
-class AdbCommandWirelessAdbDisable extends AdbCommand {
-  const AdbCommandWirelessAdbDisable();
+class AdbCommandGetBatteryDump extends AdbCommand {
+  const AdbCommandGetBatteryDump();
 }
 
-class AdbCommandGuardianPause extends AdbCommand {
-  const AdbCommandGuardianPause();
+class AdbCommandReboot extends AdbCommand {
+  final RebootMode value;
+  const AdbCommandReboot({required this.value});
 }
 
-class AdbCommandGuardianResume extends AdbCommand {
-  const AdbCommandGuardianResume();
+class AdbCommandEnableWirelessAdb extends AdbCommand {
+  const AdbCommandEnableWirelessAdb();
 }
 
-class AdbCommandProximityEnable extends AdbCommand {
-  const AdbCommandProximityEnable();
+class AdbCommandDisableWirelessAdb extends AdbCommand {
+  const AdbCommandDisableWirelessAdb();
 }
 
-class AdbCommandProximityDisable extends AdbCommand {
-  final int? durationMinutes;
-  const AdbCommandProximityDisable({this.durationMinutes});
+class AdbCommandSetStorageConnection extends AdbCommand {
+  final bool value;
+  const AdbCommandSetStorageConnection({required this.value});
+}
+
+class AdbCommandSetGuardianPaused extends AdbCommand {
+  final bool value;
+  const AdbCommandSetGuardianPaused({required this.value});
+}
+
+class AdbCommandSetProximitySensor extends AdbCommand {
+  final bool enabled;
+  final Uint64? durationMs;
+  const AdbCommandSetProximitySensor({required this.enabled, this.durationMs});
 }
 
 class AdbRequest {

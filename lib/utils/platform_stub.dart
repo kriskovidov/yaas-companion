@@ -6,6 +6,8 @@ class Platform {
   static bool get isMacOS => false;
   static bool get isFuchsia => false;
   static String get operatingSystem => 'web';
+  static String get pathSeparator => '/';
+  static Map<String, String> get environment => const {};
 }
 
 class File {
@@ -14,6 +16,16 @@ class File {
   bool existsSync() => false;
   Future<bool> exists() async => false;
   Future<String> readAsString() async => '';
+  Future<List<String>> readAsLines() async => const [];
+  int lengthSync() => 0;
+}
+
+class Directory {
+  final String path;
+  Directory(this.path);
+  bool existsSync() => false;
+  void createSync({bool recursive = false}) {}
+  List<dynamic> listSync({bool recursive = false}) => const [];
 }
 
 class Process {

@@ -1,5 +1,4 @@
 import '../utils/platform_stub.dart';
-import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
 import '../src/l10n/app_localizations.dart';
 
@@ -60,7 +59,7 @@ class StatusColors extends ThemeExtension<StatusColors> {
 
   factory StatusColors.harmonized(ColorScheme scheme) {
     ColorScheme tonal(Color source) => ColorScheme.fromSeed(
-          seedColor: source.harmonizeWith(scheme.primary),
+          seedColor: source,
           brightness: scheme.brightness,
           dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
         );

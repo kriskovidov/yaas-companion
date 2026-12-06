@@ -1,19 +1,9 @@
 import 'dart:async';
 import '../../services/companion_api.dart';
+import '../../utils/rinf_stub.dart';
+import 'signals/signals.dart';
+export '../../utils/rinf_stub.dart';
 export 'signals/signals.dart';
-
-class Uint64 {
-  final BigInt _v;
-  const Uint64._(this._v);
-  factory Uint64.fromBigInt(BigInt v) => Uint64._(v);
-  factory Uint64.fromInt(int v) => Uint64._(BigInt.from(v));
-  int toInt() => _v.toInt();
-  BigInt toBigInt() => _v;
-  @override
-  bool operator ==(Object other) => other is Uint64 && other._v == _v;
-  @override
-  int get hashCode => _v.hashCode;
-}
 
 enum ThemePreference { auto, light, dark }
 
@@ -55,20 +45,6 @@ enum TaskStatus {
   cancelled,
 }
 
-enum AdbCommandKind {
-  connectTo,
-  disconnect,
-  launchApp,
-  uninstallPackage,
-  wirelessAdbEnable,
-  wirelessAdbDisable,
-  guardianPause,
-  guardianResume,
-  proximityEnable,
-  proximityDisable,
-  refreshDevice,
-}
-
 class AdbCommandCompletedEvent {
   final String commandKey;
   final AdbCommandKind commandType;
@@ -80,7 +56,8 @@ class AdbCommandCompletedEvent {
     required this.success,
     this.error,
   });
-  static Stream<dynamic> get rustSignalStream => const Stream.empty();
+  static Stream<RustSignalPack<AdbCommandCompletedEvent>>
+      get rustSignalStream => const Stream.empty();
 }
 
 sealed class ControllerStatus {
@@ -121,14 +98,30 @@ class ControllersInfo {
 }
 
 class SpaceInfo {
-  final Uint64 totalBytes;
-  final Uint64 availableBytes;
-  final Uint64 usedBytes;
+  final Uint64 total;
+  final Uint64 available;
+  final Uint64 used;
   const SpaceInfo({
-    required this.totalBytes,
-    required this.availableBytes,
-    required this.usedBytes,
+    required this.total,
+    required this.available,
+    required this.used,
   });
+  Uint64 get totalBytes => total;
+  Uint64 get availableBytes => available;
+  Uint64 get usedBytes => used;
+}
+
+class AppSize {
+  final Uint64 app;
+  final Uint64 data;
+  final Uint64 cache;
+  const AppSize({
+    required this.app,
+    required this.data,
+    required this.cache,
+  });
+  Uint64 get total => Uint64.fromBigInt(
+      app.toBigInt() + data.toBigInt() + cache.toBigInt());
 }
 
 class InstalledPackage {
@@ -136,11 +129,23 @@ class InstalledPackage {
   final String label;
   final String versionName;
   final Uint64 versionCode;
+  final AppSize size;
+  final bool vr;
+  final bool system;
+  final bool launchable;
   const InstalledPackage({
     required this.packageName,
     required this.label,
     required this.versionName,
     required this.versionCode,
+    this.size = const AppSize(
+      app: Uint64.zero,
+      data: Uint64.zero,
+      cache: Uint64.zero,
+    ),
+    this.vr = true,
+    this.system = false,
+    this.launchable = true,
   });
 }
 
@@ -182,14 +187,18 @@ class AdbDevice {
 
 class AdbDeviceBrief {
   final String serial;
+  final String? trueSerial;
   final String? name;
   final bool isWireless;
   final bool isAuthorized;
+  final AdbBriefState state;
   const AdbDeviceBrief({
     required this.serial,
+    this.trueSerial,
     this.name,
     required this.isWireless,
     this.isAuthorized = true,
+    this.state = AdbBriefState.device,
   });
 }
 
@@ -226,11 +235,11 @@ class AdbStateDeviceConnected extends AdbState {
   const AdbStateDeviceConnected();
 }
 
-class CloudAppPopularity {
+class Popularity {
   final int day1;
   final int day7;
   final int day30;
-  const CloudAppPopularity({this.day1 = 0, this.day7 = 0, this.day30 = 0});
+  const Popularity({this.day1 = 0, this.day7 = 0, this.day30 = 0});
 }
 
 class CloudApp {
@@ -241,7 +250,7 @@ class CloudApp {
   final int versionCode;
   final Uint64 size;
   final String lastUpdated;
-  final CloudAppPopularity? popularity;
+  final Popularity? popularity;
 
   const CloudApp({
     required this.appName,
@@ -255,19 +264,33 @@ class CloudApp {
   });
 }
 
-class AppDetails {
+class AppDetailsResponse {
+  final String packageName;
+  final String appId;
   final String? displayName;
   final String? description;
-  final double? rating;
+  final double? ratingAverage;
   final int? ratingCount;
-  final String? oculusId;
-  const AppDetails({
+  final bool notFound;
+  final String? error;
+  const AppDetailsResponse({
+    required this.packageName,
+    this.appId = '',
     this.displayName,
     this.description,
-    this.rating,
+    this.ratingAverage,
     this.ratingCount,
-    this.oculusId,
+    this.notFound = true,
+    this.error,
   });
+  static Stream<RustSignalPack<AppDetailsResponse>> get rustSignalStream =>
+      const Stream.empty();
+}
+
+class DeveloperResponse {
+  final String body;
+  final int? date;
+  const DeveloperResponse({required this.body, this.date});
 }
 
 class AppReview {
@@ -278,7 +301,7 @@ class AppReview {
   final double? score;
   final String? date;
   final int? reviewHelpfulCount;
-  final String? developerResponse;
+  final DeveloperResponse? developerResponse;
   const AppReview({
     this.authorDisplayName,
     this.authorAlias,
@@ -289,14 +312,6 @@ class AppReview {
     this.reviewHelpfulCount,
     this.developerResponse,
   });
-}
-
-class AppDetailsResponse {
-  final String packageName;
-  final AppDetails? details;
-  final String? error;
-  const AppDetailsResponse({required this.packageName, this.details, this.error});
-  static Stream<dynamic> get rustSignalStream => const Stream.empty();
 }
 
 class AppReviewsResponse {
@@ -310,7 +325,8 @@ class AppReviewsResponse {
     this.reviews = const [],
     this.error,
   });
-  static Stream<dynamic> get rustSignalStream => const Stream.empty();
+  static Stream<RustSignalPack<AppReviewsResponse>> get rustSignalStream =>
+      const Stream.empty();
 }
 
 class GetAppDetailsRequest {
@@ -427,6 +443,21 @@ class TaskBackupApp extends TaskVariant {
   });
 }
 
+class TaskInstallLocalApp extends TaskVariant {
+  final String value;
+  const TaskInstallLocalApp({required this.value});
+}
+
+class TaskInstallApk extends TaskVariant {
+  final String value;
+  const TaskInstallApk({required this.value});
+}
+
+class TaskRestoreBackup extends TaskVariant {
+  final String value;
+  const TaskRestoreBackup({required this.value});
+}
+
 class TaskRequest {
   final TaskVariant task;
   const TaskRequest({required this.task});
@@ -463,6 +494,8 @@ class TaskRequest {
           'backup_obb': backupObb,
           if (backupNameAppend != null) 'suffix': backupNameAppend,
         });
+      default:
+        break;
     }
   }
 }

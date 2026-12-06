@@ -585,7 +585,7 @@ class _StorageCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   LinearProgressIndicator(
-                    value: usedFraction,
+                    value: usedFraction.toDouble(),
                     semanticsLabel: l10n.detailsStorageUsage,
                     minHeight: 8,
                     borderRadius: BorderRadius.circular(4),

@@ -9,8 +9,19 @@ class CloudAppsState extends ChangeNotifier {
 
   List<CloudApp> get apps => _apps;
   bool get isLoading => _isLoading;
+  bool get isLoadingSlow => false;
   String? get error => _error;
   String? get mediaCacheDir => null;
+
+  List<CloudApp> matchingAppsForPackage(String packageName) =>
+      _apps.where((a) => a.truePackageName == packageName).toList();
+
+  CloudApp? newestAppForPackage(String packageName) {
+    final matches = matchingAppsForPackage(packageName);
+    if (matches.isEmpty) return null;
+    matches.sort((a, b) => b.versionCode.compareTo(a.versionCode));
+    return matches.first;
+  }
 
   String thumbnailUrlFor(String packageName) {
     return 'https://webdav.5698452.xyz/media/thumbnails/$packageName.jpg';
