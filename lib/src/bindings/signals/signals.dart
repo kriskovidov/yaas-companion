@@ -34,8 +34,9 @@ enum AdbCommandKind {
 }
 
 class BatteryDumpResponse {
+  final String commandKey;
   final String dump;
-  const BatteryDumpResponse({this.dump = ''});
+  const BatteryDumpResponse({this.commandKey = '', this.dump = ''});
   static Stream<RustSignalPack<BatteryDumpResponse>> get rustSignalStream =>
       const Stream.empty();
 }

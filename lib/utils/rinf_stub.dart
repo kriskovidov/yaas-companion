@@ -4,12 +4,12 @@ class RustSignalPack<T> {
 }
 
 class Uint64 {
-  final BigInt value;
-  const Uint64._(this.value);
-  static const Uint64 zero = Uint64._fromInt(0);
-  const Uint64._fromInt(int v) : value = BigInt.zero;
+  final BigInt? _value;
+  const Uint64._(this._value);
+  static const Uint64 zero = Uint64._(null);
   factory Uint64.fromBigInt(BigInt v) => Uint64._(v);
   factory Uint64.fromInt(int v) => Uint64._(BigInt.from(v));
+  BigInt get value => _value ?? BigInt.zero;
   int toInt() => value.toInt();
   BigInt toBigInt() => value;
   @override
