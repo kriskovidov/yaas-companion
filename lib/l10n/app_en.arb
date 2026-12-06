@@ -1,0 +1,936 @@
+{
+    "@@locale": "en",
+    "appTitle": "YAAS",
+    "navHome": "Home",
+    "navManage": "Manage",
+    "navDownload": "Download",
+    "navSideload": "Sideload",
+    "navBackups": "Backups",
+    "navSettings": "Settings",
+    "navLogs": "Logs",
+    "navAbout": "About",
+    "buildChannelStable": "Stable release",
+    "buildChannelNightly": "Nightly build",
+    "buildChannelDevelopment": "Development build",
+    "ciBuildIdentity": "CI {run}.{attempt}",
+    "@ciBuildIdentity": {
+        "placeholders": {
+            "run": { "type": "String" },
+            "attempt": { "type": "String" }
+        }
+    },
+    "aboutCommit": "Commit",
+    "aboutUnknown": "unknown",
+    "aboutBuildInfoLoading": "Loading build information…",
+    "aboutCoreDetails": "Core details",
+    "aboutBuiltAt": "Built: {time}",
+    "@aboutBuiltAt": { "placeholders": { "time": { "type": "String" } } },
+    "aboutBuildProfile": "Profile: {profile}",
+    "@aboutBuildProfile": { "placeholders": { "profile": { "type": "String" } } },
+    "aboutCompiler": "Compiler: {compiler}",
+    "@aboutCompiler": { "placeholders": { "compiler": { "type": "String" } } },
+    "navDownloads": "Downloads",
+    "settingsTitle": "Settings",
+    "settingsErrorLoading": "Error loading settings",
+    "settingsResetToDefaults": "Reset to Defaults",
+    "settingsRevertChanges": "Revert Changes",
+    "settingsUnsavedChanges": "You have unsaved changes",
+    "settingsSaveChanges": "Save Changes",
+    "settingsSaveError": "Failed to save settings: {error}",
+    "@settingsSaveError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "settingsSectionGeneral": "General",
+    "settingsLanguage": "Language",
+    "settingsNavigationRailLabels": "Navigation rail labels",
+    "settingsNavigationRailLabelsSelected": "Selected page only",
+    "settingsNavigationRailLabelsAll": "All pages",
+    "settingsStartupPage": "Startup page",
+    "settingsSystemDefault": "System default",
+    "languageEnglish": "English",
+    "languageRussian": "Russian",
+    "settingsSectionStorage": "Storage",
+    "settingsDownloadsLocation": "Downloads Location",
+    "settingsBackupsLocation": "Backups Location",
+    "settingsSectionAdb": "ADB",
+    "settingsAdbPath": "ADB Path",
+    "settingsPreferredConnection": "Preferred Connection Type",
+    "settingsConnectionUsb": "USB",
+    "settingsConnectionWireless": "Wireless",
+    "settingsMdnsAutoConnect": "Auto-connect ADB over Wi‑Fi",
+    "settingsMdnsAutoConnectHelp": "Discover devices via mDNS on the local network and attempt 'adb connect' automatically. Takes effect after restart.",
+    "settingsAutoReinstallOnConflict": "Auto reinstall on incompatible update",
+    "settingsAutoReinstallOnConflictHelp": "Automatically backup data, reinstall, and restore when encountering version conflicts (downgrade or incompatible update). Requires the app to be debuggable.",
+    "settingsAutoBackupOnUninstall": "Back up app data before uninstall",
+    "settingsAutoBackupOnUninstallHelp": "Back up available app data before uninstalling. Private data is copied only when accessible. Backup errors stop the uninstall.",
+  "settingsSectionDownloader": "Downloader",
+  "preparingDownloader": "Preparing downloader...",
+  "downloadingRcloneFiles": "Downloading rclone files",
+  "installDownloaderConfig": "Install local config",
+  "installDownloaderConfigFromUrl": "Manage sources",
+  "settingsSelectDownloaderConfig": "Select downloader.json",
+  "downloaderConfigId": "Source ID: {id}",
+  "@downloaderConfigId": {
+    "placeholders": {
+      "id": {
+        "type": "String",
+        "example": "vrg-rus"
+      }
+    }
+  },
+  "downloaderConfigFromUrlTitle": "Manage downloader sources",
+  "downloaderConfigFromUrlDescription": "Choose the active source or add a new one by URL.",
+  "downloaderSourcesListTitle": "Installed sources",
+  "downloaderSourcesEmpty": "No downloader sources added yet.",
+  "downloaderSourcesAddTitle": "Add source",
+  "downloaderSourcesRefreshTooltip": "Refresh all sources",
+  "downloaderSourceRemoveTitle": "Remove downloader source",
+  "downloaderSourceRemoveConfirm": "Are you sure you want to remove \"{name}\"?",
+  "@downloaderSourceRemoveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "downloaderSourceRemoveTooltip": "Remove \"{name}\"",
+  "@downloaderSourceRemoveTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "downloaderSourceNoSelection": "No active source selected",
+  "downloaderSourceInvalid": "Invalid source",
+  "downloaderConfigTemplateVrgRus": "VR Games RUS",
+  "downloaderConfigTemplateVrgRusHint": "CIS countries only",
+  "downloaderConfigTemplateNif": "NIF",
+  "downloaderConfigTemplateNifHint": "Private access",
+  "downloaderConfigTemplateCustom": "Custom URL",
+  "downloaderConfigUrlLabel": "Config URL",
+  "downloaderConfigUrlInvalid": "Please enter a valid http(s) URL",
+  "downloaderConfigUrlShow": "Show full URL",
+  "downloaderConfigUrlHide": "Hide sensitive URL parts",
+  "downloaderConfigVrgRusTestButton": "Test access",
+  "downloaderConfigVrgRusTestOk": "Access looks OK.",
+  "downloaderConfigVrgRusTestError": "Error ({code}): {error}",
+  "@downloaderConfigVrgRusTestError": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "downloaderConfigVrgRusTestLocation": "IP location: {country}, {org}",
+  "@downloaderConfigVrgRusTestLocation": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "org": {
+        "type": "String"
+      }
+    }
+  },
+  "downloaderConfigVrgRusTestRequiredTooltip": "Pass the access test first, or select another server.",
+  "downloaderConfigNotConfiguredTitle": "Cloud downloader is not configured",
+  "downloaderConfigNotConfiguredDesc": "Add a downloader source to enable cloud app downloads.",
+  "downloaderConfigInstallButton": "Add",
+  "downloaderConfigInstalling": "Installing...",
+  "downloaderConfigInstallFailed": "Failed to add downloader source",
+  "loadingApps": "Loading apps...",
+    "loadingAppsSlowHint": "Loading is taking too long? You can try a different remote.",
+    "loadingAppsSlowHintButton": "Switch remote",
+    "settingsSectionAppearance": "Appearance",
+    "settingsUseSystemColor": "Use system color",
+    "settingsSeedColor": "Accent color",
+    "settingsTheme": "Theme",
+    "themeAuto": "Auto",
+    "themeDark": "Dark",
+    "themeLight": "Light",
+    "colorDeepPurple": "Deep purple",
+    "colorIndigo": "Indigo",
+    "colorBlue": "Blue",
+    "colorCyan": "Cyan",
+    "colorTeal": "Teal",
+    "colorGreen": "Green",
+    "colorLime": "Lime",
+    "colorAmber": "Amber",
+    "colorOrange": "Orange",
+    "colorDeepOrange": "Deep orange",
+    "colorRed": "Red",
+    "colorPink": "Pink",
+    "colorPurple": "Purple",
+    "colorBrown": "Brown",
+    "colorBlueGrey": "Blue grey",
+    "settingsRclonePath": "Rclone Path",
+    "settingsRcloneRemote": "Rclone Remote",
+    "settingsCustomRemoteName": "Custom Remote Name",
+    "settingsCustomInput": "[Custom]",
+    "settingsCustomColorHint": "Enter 6-digit hex color (e.g., FF5733)",
+    "settingsInvalidHexColor": "Invalid hex color",
+    "settingsNoRemotesFound": "No remotes found",
+    "settingsFailedToLoadRemotes": "Failed to list remotes",
+    "settingsBandwidthLimit": "Bandwidth Limit",
+    "settingsBandwidthHelper": "Value in KiB/s or with B|K|M|G|T|P suffix or more (click for documentation)",
+    "settingsDownloadsCleanup": "Downloads Cleanup",
+    "settingsDownloadMode": "Download Mode",
+    "settingsDownloadModeStaged": "Staged (parallel download, then extract)",
+    "settingsDownloadModeStreamed": "Streamed (download while extracting)",
+    "settingsDownloadModeHelp": "Staged is usually faster, but needs about twice the app size in free disk space while downloading.",
+    "settingsWriteLegacyReleaseJson": "Write legacy release.json",
+    "settingsWriteLegacyReleaseJsonHelp": "Write release.json in legacy format for compatibility with QLoader",
+    "settingsCleanupDeleteAfterInstall": "Remove after installation",
+    "settingsCleanupKeepOneVersion": "Keep one version",
+    "settingsCleanupKeepTwoVersions": "Keep two versions",
+    "settingsCleanupKeepAllVersions": "Keep all versions",
+    "settingsCleanupTiming": "Apply cleanup",
+    "settingsCleanupAfterInstall": "After installation",
+    "settingsCleanupAfterDownload": "After download",
+    "settingsFavorites": "Favorites",
+    "settingsDownloaderSource": "Downloader source",
+    "settingsBrowse": "Browse",
+    "selectLabel": "Select {label}",
+    "@selectLabel": {
+        "placeholders": {
+            "label": {
+                "type": "String",
+                "example": "Downloads Location"
+            }
+        }
+    },
+    "selectLabelDirectory": "Select {label} Directory",
+    "@selectLabelDirectory": {
+        "placeholders": {
+            "label": {
+                "type": "String",
+                "example": "Downloads"
+            }
+        }
+    },
+    "couldNotOpenUrl": "Could not open {url}",
+    "@couldNotOpenUrl": {
+        "placeholders": {
+            "url": {
+                "type": "String",
+                "example": "https://example.com"
+            }
+        }
+    },
+    "statusAdb": "ADB Status: {status}",
+    "@statusAdb": {
+        "placeholders": {
+            "status": {
+                "type": "String",
+                "example": "Server running"
+            }
+        }
+    },
+    "statusAdbServerNotRunning": "ADB server not running",
+    "statusAdbServerStarting": "Starting ADB server",
+    "statusAdbServerStartFailed": "Failed to start ADB server",
+    "statusAdbNoDevices": "No devices found",
+    "statusAdbDevicesAvailable": "Devices available ({count})",
+    "@statusAdbDevicesAvailable": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "statusAdbConnected": "Device connected",
+    "statusAdbDeviceUnauthorized": "Device unauthorized",
+    "statusAdbStateOffline": "Offline",
+    "statusAdbStateBootloader": "Bootloader",
+    "statusAdbStateRecovery": "Recovery",
+    "statusAdbStateNoPermissions": "No permissions",
+    "statusAdbStateSideload": "Sideload",
+    "statusAdbStateAuthorizing": "Authorizing",
+    "statusAdbStateUnknown": "Unknown",
+    "statusAdbUnknown": "Unknown",
+    "statusDeviceInfo": "Device: {name}\nSerial: {serial}",
+    "@statusDeviceInfo": {
+        "placeholders": {
+            "name": {
+                "type": "String",
+                "example": "Quest"
+            },
+            "serial": {
+                "type": "String",
+                "example": "123456"
+            }
+        }
+    },
+    "statusDeviceInfoWireless": "Device: {name}\nAddress: {address}\nSerial: {serial}",
+    "@statusDeviceInfoWireless": {
+        "placeholders": {
+            "name": {"type": "String", "example": "Quest"},
+            "address": {"type": "String", "example": "192.168.0.10:5555"},
+            "serial": {"type": "String", "example": "1WMHH1234567"}
+        }
+    },
+    "storageTooltip": "{available} free of {total}",
+    "@storageTooltip": {
+        "placeholders": {
+            "available": {
+                "type": "String",
+                "example": "10 GB"
+            },
+            "total": {
+                "type": "String",
+                "example": "64 GB"
+            }
+        }
+    },
+    "activeTasks": "{count, plural, one {{count} active task} other {{count} active tasks}}",
+    "@activeTasks": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "activeTasksExitTitle": "Tasks are still running",
+    "activeTasksExitMessage": "{count, plural, one {Closing YAAS will cancel {count} active task. Exit anyway?} other {Closing YAAS will cancel {count} active tasks. Exit anyway?}}",
+    "@activeTasksExitMessage": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "exitAndCancelTasks": "Exit",
+    "cancellingTasksBeforeExit": "Cancelling tasks...",
+    "viewTasks": "View tasks",
+    "refreshAllData": "Refresh all data",
+    "noDeviceConnected": "No device connected",
+    "dragDropDropToInstall": "Drop to Install / Restore",
+    "dragDropNoDevice": "No Device Connected",
+    "dragDropHintConnected": "Drop APK file/app directory to sideload, or backup folder to restore",
+    "dragDropHintDisconnected": "Connect a device to enable drag and drop installation",
+    "dragDropInvalidDir": "Dropped directory is not a valid app directory or backup folder",
+    "dragDropInvalidFile": "Dropped file is not a valid APK file",
+    "dragDropDownloaderConfigTitle": "Downloader config",
+    "dragDropDownloaderConfigHint": "Drop downloader.json to install or update the downloader configuration",
+    "deviceCasting": "Casting",
+    "deviceStartCasting": "Cast",
+    "castingWirelessUnsupported": "Casting is not supported for wireless devices yet. Connect via USB.",
+    "castingRequiresDownloadTitle": "Meta Quest Casting required",
+    "castingRequiresDownloadPrompt": "This action needs the Meta Quest Casting tool. Download it now?",
+    "castingToolTitle": "Meta Quest Casting",
+    "castingToolDownloadUpdate": "Download / Update",
+    "castingToolInstallUpdateTitle": "Install / Update Casting",
+    "castingToolInstallUpdateDesc": "This will download the Meta Quest Casting tool and install it into the app data directory.",
+    "castingToolDownloading": "Downloading Casting tool...",
+    "castingToolStatusInstalled": "Installed",
+    "castingToolStatusNotInstalled": "Not installed",
+    "castingToolRefresh": "Refresh",
+    "castStop": "Stop",
+    "castConnecting": "Connecting...",
+    "castReconnecting": "Reconnecting...",
+    "settingsSectionExperimental": "Experimental",
+    "settingsExperimentalNativeCast": "Native casting",
+    "settingsExperimentalNativeCastWarning": "WIP: May have performance and stability issues. Limited functionality.",
+    "connectDeviceToInstall": "Connect a device to install apps",
+    "connectDeviceToRestore": "Connect a device to restore backups",
+    "batteryDumpCopied": "Battery state dump copied to clipboard",
+    "batteryDumpFailed": "Failed to obtain battery state dump",
+    "commonSuccess": "Success",
+    "commonError": "Error",
+    "diagnosticsTitle": "Connection Diagnostics",
+    "diagnosticsAdbServer": "ADB server",
+    "diagnosticsDevices": "Devices",
+    "diagnosticsAuthorization": "Authorization",
+    "diagnosticsActiveDevice": "Active device",
+    "diagnosticsAdbPath": "ADB path",
+    "diagnosticsServerNotRunningDesc": "ADB server is not running. Ensure ADB is installed and accessible in PATH or set the ADB path in Settings.",
+    "diagnosticsServerStartingDesc": "ADB server is starting...",
+    "diagnosticsServerStartFailedDesc": "Failed to start the ADB server. Check the ADB path in Settings and view logs for details.",
+    "diagnosticsServerRunningDesc": "ADB server is running.",
+    "diagnosticsNoDevicesDesc": "No devices detected. Enable ADB/developer mode and connect via USB.",
+    "diagnosticsDevicesAvailableDesc": "Devices detected ({count})",
+    "@diagnosticsDevicesAvailableDesc": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "diagnosticsUnauthorizedDesc": "Device is unauthorized. Confirm the authorization prompt on the device.",
+    "diagnosticsAuthorizedDesc": "Device authorized.",
+    "diagnosticsConnectedDesc": "Device connected and ready.",
+    "diagnosticsUnknownDesc": "Unknown state.",
+    "diagnosticsConfiguredPath": "Configured path: {path}",
+    "@diagnosticsConfiguredPath": {
+        "placeholders": {
+            "path": {
+                "type": "String"
+            }
+        }
+    },
+    "diagnosticsUsingSystemPath": "Using system PATH",
+    "commonYes": "Yes",
+    "commonNo": "No",
+    "deviceActions": "Device Actions",
+    "deviceProximitySensor": "Proximity Sensor",
+    "disableProximitySensor": "Disable proximity sensor",
+    "enableProximitySensor": "Enable proximity sensor",
+  "deviceGuardian": "Guardian",
+  "guardianSuspend": "Suspend Guardian",
+  "guardianResume": "Resume Guardian",
+  "guardianStatusSuspended": "Suspended",
+  "guardianStatusActive": "Active",
+  "deviceWirelessAdb": "Wireless ADB",
+  "deviceEnableWirelessAdb": "Enable ADB over Wi‑Fi",
+  "deviceDisableWirelessAdb": "Disable ADB over Wi-Fi",
+  "deviceStorageConnection": "Storage connection",
+  "deviceStorageConnectionTooltip": "Connect storage with MTP.",
+  "deviceStorageResetTooltip": "Reset USB functions.",
+  "deviceStorageStatusConnected": "Connected",
+  "deviceStorageStatusDisconnected": "Disconnected",
+  "deviceStorageStatusUnknown": "Unknown",
+  "deviceStorageConnectedMessage": "MTP is enabled. The USB connection will restart.",
+  "deviceStorageResetMessage": "USB functions were reset. The USB connection will restart.",
+  "deviceStorageConnectionFailed": "Failed to update the storage connection.",
+  "usbSpeedLabel": "USB speed",
+    "copiedToClipboard": "Copied to clipboard",
+    "clickToCopy": "Click to copy",
+    "clickToCopyFullSha": "Click to copy full SHA",
+    "clickToCopyBatteryDetails": "Click to copy battery details",
+    "detailsPackageName": "Package Name:",
+    "detailsVersion": "Version:",
+    "detailsVersionCode": "Version Code:",
+    "detailsIsVr": "Is VR:",
+    "detailsIsLaunchable": "Is Launchable:",
+    "detailsIsSystem": "Is System:",
+    "detailsStorageUsage": "Storage Usage:",
+    "detailsApp": "App:",
+    "detailsData": "Data:",
+    "detailsCache": "Cache:",
+    "detailsTotal": "Total:",
+    "detailsRating": "Rating:",
+    "detailsReviewsTitle": "Recent reviews",
+    "detailsReviewsUnavailable": "Reviews are unavailable for this app.",
+    "detailsReviewsError": "Failed to load reviews.",
+    "detailsReviewsEmpty": "No reviews available yet.",
+    "detailsDeveloperResponse": "Developer response",
+    "detailsReviewHelpful": "Helpful",
+    "detailsReviewHelpfulCount": "{count, plural, one {{count} person found this helpful} other {{count} people found this helpful}}",
+    "@detailsReviewHelpfulCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "reviewsSortBy": "Sort by",
+    "reviewsSortHelpful": "Most helpful",
+    "reviewsSortNewest": "Newest",
+    "previous": "Previous",
+    "next": "Next",
+    "reviewsReadAll": "Read all reviews",
+    "commonCopy": "Copy",
+    "commonClose": "Close",
+    "commonCancel": "Cancel",
+    "commonDownload": "Download",
+    "availableVersions": "Available Versions",
+    "installNewerVersion": "Install newer version",
+    "reinstallThisVersion": "Reinstall this version",
+    "holdShiftToReinstall": "Hold Shift to reinstall this version",
+    "cannotDowngrade": "Cannot downgrade to older version",
+    "newerVersion": "Newer version",
+    "sameVersion": "Same version",
+    "olderVersion": "Older version",
+    "update": "Update",
+    "install": "Install",
+    "checkForUpdates": "Check for updates",
+    "noMatchingCloudApp": "No matching app found in cloud repository",
+    "updateTo": "Update to {to}",
+    "@updateTo": {
+        "placeholders": {
+            "to": {
+                "type": "String"
+            }
+        }
+    },
+    "downgradeAppTitle": "Downgrade App",
+    "downgradeConfirmMessage": "Attempt to downgrade to version {versionCode}? This may cause issues.",
+    "@downgradeConfirmMessage": {
+        "placeholders": {
+            "versionCode": {
+                "type": "String"
+            }
+        }
+    },
+    "downgradeWithBackupConfirmMessage": "Attempt to downgrade to version {versionCode}? This may cause issues.\n\nWe'll try to back up and restore app data.",
+    "@downgradeWithBackupConfirmMessage": {
+        "placeholders": {
+            "versionCode": {
+                "type": "String"
+            }
+        }
+    },
+    "downgradeClearDataConfirmMessage": "Downgrade to version {versionCode}?\n\nApp data will be permanently deleted.",
+    "@downgradeClearDataConfirmMessage": {
+        "placeholders": {
+            "versionCode": {
+                "type": "String"
+            }
+        }
+    },
+    "downgradeClearData": "Clear app data",
+    "holdShiftToDowngrade": "Hold Shift to downgrade to {to}",
+    "@holdShiftToDowngrade": {
+        "placeholders": {
+            "to": {
+                "type": "String"
+            }
+        }
+    },
+    "downgradeToThisVersion": "Downgrade to this version",
+    "downgradeTo": "Downgrade to {to}",
+    "@downgradeTo": {
+        "placeholders": {
+            "to": {
+                "type": "String"
+            }
+        }
+    },
+    "holdShiftToViewVersions": "Hold Shift to view versions",
+    "noAppsInCategory": "No apps in this category",
+    "appDetails": "App Details",
+    "launch": "Launch",
+    "forceStop": "Force Stop",
+    "backupApp": "Backup App",
+    "backup": "Backup",
+    "uninstall": "Uninstall",
+    "segmentVrApps": "VR Apps ({count})",
+    "@segmentVrApps": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "segmentOtherApps": "Other Apps ({count})",
+    "@segmentOtherApps": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "segmentSystemApps": "System & Hidden Apps ({count})",
+    "@segmentSystemApps": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "noAppsFound": "No apps found",
+    "noAppsAvailable": "No apps available",
+    "copyFullName": "Copy full name",
+    "copyPackageName": "Copy package name",
+    "addToFavorites": "Add to favorites",
+    "removeFromFavorites": "Remove from favorites",
+    "clearFavorites": "Clear favorites",
+    "clearFavoritesTitle": "Clear Favorites",
+    "clearFavoritesConfirm": "Remove all apps from favorites?",
+    "sizeAndDate": "Size: {size} • Last Updated: {date}",
+    "@sizeAndDate": {
+        "placeholders": {
+            "size": {
+                "type": "String"
+            },
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "downloadToComputer": "Download",
+    "downloadAndInstall": "Download and install",
+    "downloadAndInstallNotConnected": "Download and install (not connected)",
+    "cloudStatusInstalled": "Installed",
+    "cloudStatusNewerVersion": "Newer version",
+    "cloudStatusOlderVersion": "Older version",
+    "cloudStatusTooltip": "Installed {installedCode} - Cloud {cloudCode}",
+    "@cloudStatusTooltip": {
+        "placeholders": {
+            "installedCode": {"type": "String"},
+            "cloudCode": {"type": "String"}
+        }
+    },
+    "sortBy": "Sort by",
+    "sortNameAsc": "Name A → Z",
+    "sortNameDesc": "Name Z → A",
+    "sortDateOldest": "Oldest first",
+    "sortDateNewest": "Newest first",
+    "sortSizeSmallest": "Size ↑",
+    "sortSizeLargest": "Size ↓",
+    "sortNameAscDescription": "Name, A to Z",
+    "sortNameDescDescription": "Name, Z to A",
+    "sortSizeSmallestDescription": "Size, smallest first",
+    "sortSizeLargestDescription": "Size, largest first",
+    "sortUpdateAvailableFirst": "Update availability (Available first)",
+    "sortUpdateUnavailableFirst": "Update availability (Unavailable first)",
+    "sortRelevance": "Relevance",
+    "showUpdatesFirst": "Show updates first",
+    "searchAppsHint": "Search apps...",
+    "clearSearch": "Clear search",
+    "search": "Search",
+    "showFavoritesOnly": "Show favorites only",
+    "showingFavoritesOnly": "Showing favorites only",
+    "showAllItems": "Show all items",
+    "showOnlySelectedItems": "Show only selected items",
+    "filterNoItems": "Filter (no items selected)",
+    "selectedSummary": "{count} selected • {total} total",
+    "@selectedSummary": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "total": {
+                "type": "String"
+            }
+        }
+    },
+    "downloadSelected": "Download Selected",
+    "installSelected": "Install Selected",
+    "addSelectedToFavorites": "Favorite Selected",
+    "removeSelectedFromFavorites": "Unfavorite Selected",
+    "clearSelection": "Clear selection",
+    "errorLoadingApps": "Error loading apps",
+    "retry": "Retry",
+    "availableApps": "Available Apps",
+    "installedAppsTitle": "Installed Apps",
+    "underConstruction": "Under construction",
+    "multiSelect": "Multi-select",
+    "refresh": "Refresh",
+    "refreshAppsList": "Refresh apps list",
+    "showingSelectedOnly": "Showing selected items only",
+    "homeSerialNumber": "Serial number",
+    "homeFreeSpace": "Free space",
+    "deviceTitle": "Device",
+    "leftController": "Left Controller",
+    "rightController": "Right Controller",
+    "headset": "Headset",
+    "deviceActionsTooltip": "Device actions",
+    "statusLabel": "Status",
+    "controllerStatusNotConnected": "Not connected",
+    "controllerStatusActive": "Active",
+    "controllerStatusInactive": "Inactive",
+    "controllerStatusDisabled": "Disabled",
+    "controllerStatusSearching": "Searching",
+    "controllerStatusUnknown": "Unknown",
+    "batteryLabel": "Battery",
+    "chargingLabel": "charging",
+    "homeChargingLabel": "Charging",
+    "powerOffDevice": "Power off device",
+    "powerOffConfirm": "Are you sure you want to power off the device?",
+    "powerOffMenu": "Power off...",
+    "rebootMenu": "Reboot...",
+    "rebootOptions": "Reboot options",
+    "rebootNormal": "Normal",
+    "rebootBootloader": "Bootloader",
+    "rebootRecovery": "Recovery",
+    "rebootFastboot": "Fastboot",
+    "rebootDevice": "Reboot device",
+    "rebootNowConfirm": "Reboot the device now?",
+    "rebootToBootloader": "Reboot to bootloader",
+    "rebootToBootloaderConfirm": "Reboot the device to bootloader?",
+    "rebootToRecovery": "Reboot to recovery",
+    "rebootToRecoveryConfirm": "Reboot the device to recovery?",
+    "rebootToFastboot": "Reboot to fastboot",
+    "rebootToFastbootConfirm": "Reboot the device to fastboot?",
+    "commonConfirm": "Confirm",
+    "delete": "Delete",
+    "remove": "Remove",
+    "restore": "Restore",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "close": "Close",
+    "pause": "Pause",
+    "checkingTrailerAvailability": "Checking trailer availability...",
+    "trailerAvailable": "Trailer available",
+    "noTrailer": "No trailer",
+    "backupsTitle": "Backups",
+    "openBackupsFolder": "Open Backups Folder",
+    "openDownloadsFolder": "Open Downloads Folder",
+    "downloadsTitle": "Downloads",
+    "deleteAllDownloads": "Delete all downloads",
+    "deleteAllDownloadsTitle": "Delete All Downloads",
+    "deleteAllDownloadsConfirm": "Are you sure you want to delete all downloads?",
+    "deleteAllDownloadsResult": "Deleted {removed}, skipped {skipped}",
+    "@deleteAllDownloadsResult": {
+        "placeholders": {
+            "removed": {
+                "type": "String"
+            },
+            "skipped": {
+                "type": "String"
+            }
+        }
+    },
+    "deleteDownloadTitle": "Delete Download",
+    "deleteDownloadConfirm": "Are you sure you want to delete \"{name}\"?",
+    "@deleteDownloadConfirm": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "downloadDeletedTitle": "Download deleted",
+    "noBackupsFound": "No backups found.",
+    "noDownloadsFound": "No downloads found.",
+    "unsupportedPlatform": "Platform not supported",
+    "folderPathCopied": "Folder path copied to clipboard",
+    "unableToOpenFolder": "Unable to open folder: {path}",
+    "@unableToOpenFolder": {
+        "placeholders": {
+            "path": {
+                "type": "String"
+            }
+        }
+    },
+    "openFolderTooltip": "Open Folder",
+    "unknownTime": "Unknown time",
+    "partAPK": "APK",
+    "partPrivate": "Private",
+    "partShared": "Shared",
+    "partOBB": "OBB",
+    "noPartsDetected": "No parts detected",
+    "deleteBackupTitle": "Delete Backup",
+    "deleteBackupConfirm": "Are you sure you want to delete \"{name}\"?",
+    "@deleteBackupConfirm": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "backupDeletedTitle": "Backup deleted",
+    "fatalErrorTitle": "Fatal Error",
+    "exitApplication": "Exit Application",
+    "errorCopied": "Error message copied to clipboard",
+    "copyError": "Copy Error",
+    "selectAppDirectoryTitle": "Select app directory",
+    "selectApkFileTitle": "Select APK file",
+    "selectedInvalidDir": "Selected path is not a valid app directory",
+    "selectedInvalidApk": "Selected path is not a valid APK file",
+    "singleApk": "Single APK",
+    "appDirectory": "App Directory",
+    "appDirectoryPath": "App Directory Path",
+    "apkFilePath": "APK File Path",
+    "pathHintDirectory": "Select or enter app directory path",
+    "pathHintApk": "Select or enter APK file path",
+    "directoryRequirements": "The directory should contain an APK file and optionally an OBB data directory, or install.txt file.",
+    "proTipDragDrop": "Pro tip: You can also drag and drop APK files or app directories anywhere in the app to install them.",
+    "addedToQueue": "Added to queue!",
+    "sideloadApp": "Sideload App",
+    "installApk": "Install APK",
+    "tasksTitle": "Tasks",
+    "tasksTabActive": "Active",
+    "tasksTabRecent": "Recent",
+    "tasksEmptyActive": "No active tasks",
+    "tasksEmptyRecent": "No recent tasks",
+    "clearRecentTasks": "Clear recent tasks",
+    "failedTasks": "{count, plural, one {{count} failed task} other {{count} failed tasks}}",
+    "@failedTasks": {
+        "description": "Failed tasks count in status bar",
+        "placeholders": {
+            "count": {"type": "int"}
+        }
+    },
+    "cancelTask": "Cancel Task",
+    "taskKindDownload": "Download",
+    "taskKindDownloadInstall": "Download & Install",
+    "taskKindInstallApk": "Install APK",
+    "taskKindInstallLocalApp": "Install Local App",
+    "taskKindUninstall": "Uninstall",
+    "taskKindBackupApp": "Backup App",
+    "taskKindRestoreBackup": "Restore Backup",
+    "taskKindDonateApp": "Donate App",
+    "taskStatusWaiting": "Waiting",
+    "taskStatusRunning": "Running",
+    "taskStatusCompleted": "Completed",
+    "taskStatusFailed": "Failed",
+    "taskStatusCancelled": "Cancelled",
+    "taskUnknown": "Unknown",
+    "backupOptionsTitle": "Backup Options",
+    "backupSelectParts": "Select parts to back up:",
+    "backupAppData": "App data",
+    "backupApk": "APK",
+    "backupObbFiles": "OBB files",
+    "backupNameSuffix": "Name suffix (optional)",
+    "backupNameSuffixHint": "e.g. pre-update",
+    "startBackup": "Start Backup",
+    "logsSearchTooltip": "Search logs by level, message, target, or span id. Examples: \"error\", \"info\", \"adb\", \"connect\", \"13\"",
+    "logsSearchHint": "Search logs...",
+    "clearCurrentLogs": "Clear current logs",
+    "exportLogs": "Export logs",
+    "openLogsDirectory": "Open logs directory",
+    "videoLink": "Video link",
+    "clearFilters": "Clear filters",
+    "noLogsToDisplay": "No logs to display",
+    "logsAppearHere": "Log messages will appear here as they are generated",
+    "logEntryCopied": "Log entry copied to clipboard",
+    "spanId": "Span ID",
+    "filterBySpanId": "Filter logs by this span ID",
+    "spanTrace": "Span Trace:",
+    "spansLabel": "SPANS",
+    "logsSpanEventsTooltip": "Show/hide span creation and destruction events. Spans track execution flow.",
+    "logsOpenNotSupported": "Platform not supported. Logs directory path copied to clipboard: {path}",
+    "@logsOpenNotSupported": {
+        "placeholders": {
+            "path": {
+                "type": "String"
+            }
+        }
+    },
+    "logsOpenFailed": "Unable to open logs directory (copied to clipboard): {path}",
+    "@logsOpenFailed": {
+        "placeholders": {
+            "path": {
+                "type": "String"
+            }
+        }
+    },
+    "uninstallAppTitle": "Uninstall App",
+    "uninstallConfirmMessage": "Uninstall \"{app}\"?\n\nThe app and its data will be permanently deleted.",
+    "@uninstallConfirmMessage": {
+        "placeholders": {
+            "app": {
+                "type": "String"
+            }
+        }
+    },
+    "uninstalledDone": "Uninstalled!",
+    "uninstallWithBackupConfirmMessage": "Uninstall \"{app}\"?\n\nWe'll try to back up app data first.",
+    "@uninstallWithBackupConfirmMessage": {
+        "placeholders": {
+            "app": {
+                "type": "String"
+            }
+        }
+    },
+    "uninstallSkipBackup": "Skip backup",
+    "backingUpAndUninstalling": "Backing up and uninstalling...",
+    "uninstalling": "Uninstalling...",
+    "clearLogsTitle": "Clear Logs",
+    "clearLogsMessage": "This will clear all current session logs. This action cannot be undone.",
+    "commonClear": "Clear",
+    "commonMoreActions": "More actions",
+    "logsCopied": "{count} logs copied to clipboard",
+    "@logsCopied": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+        "downgradeAppsTitle": "Downgrade Apps",
+    "downgradeMultipleConfirmMessage": "The following apps will be downgraded. This may cause issues.",
+    "downgradeMultipleWithBackupConfirmMessage": "The following apps will be downgraded. This may cause issues.\n\nWe'll try to back up and restore their data.",
+    "downgradeMultipleClearDataConfirmMessage": "The following apps will be downgraded.\n\nTheir data will be permanently deleted.",
+    "downgradeItemFormat": "{name} ({installedCode} → {cloudCode})",
+    "@downgradeItemFormat": {
+        "placeholders": {
+            "name": {"type": "String"},
+            "installedCode": {"type": "String"},
+            "cloudCode": {"type": "String"}
+        }
+    },
+    "downloadedStatusNewerVersion": "Update available",
+    "downloadedStatusToolTip": "Click to go to the list",
+    "downloadedStatusInstalled": "Installed",
+    "downloadedStatusInstalledNewer": "Installed newer",
+    "downloadedStatusInstalledOlder": "Installed older",
+    "emptyValue": "(empty)",
+    "navDonate": "Donate",
+    "donateAppsDescription": "Select apps to donate (upload) to the community",
+    "donateShowFiltered": "Show filtered apps",
+    "donateHideFiltered": "Hide filtered apps",
+    "donateFilterReasonBlacklisted": "Blacklisted",
+    "donateFilterReasonRenamed": "Renamed package",
+    "donateFilterReasonSystemUnwanted": "System/unwanted app",
+    "donateFilterReasonAlreadyExists": "Already exists",
+    "donateFilterReasonAlreadyDonated": "Already donated",
+    "donateStatusNewApp": "New app",
+    "donateStatusNewerVersion": "Newer version",
+    "donateDonateButton": "Donate",
+    "donateNoAppsAvailable": "No apps available for donation",
+    "donateNoAppsWithFilters": "No apps match the current filters",
+    "donateLoadingCloudApps": "Loading cloud apps list...",
+    "copyDisplayName": "Copy display name",
+    "donateDownloaderNotAvailable": "Downloader not available",
+    "popularity": "Popularity",
+    "popularityDay1": "24h",
+    "popularityDay7": "7 days",
+    "popularityDay30": "30 days",
+    "popularityPercent": "{percent}%",
+    "@popularityPercent": {
+        "placeholders": {
+            "percent": {"type": "int"}
+        }
+    },
+    "sortPopularityMost": "Most popular",
+    "sortPopularityLeast": "Least popular",
+    "lowSpaceWarningTitle": "Low Storage Space",
+    "lowSpaceWarningMessage": "This installation may leave less than {threshold} of free space on the device (<={remaining}). Do you want to continue?",
+    "@lowSpaceWarningMessage": {
+        "placeholders": {
+            "threshold": {
+                "type": "String",
+                "example": "2 GB"
+            },
+            "remaining": {
+                "type": "String",
+                "example": "1.5 GB"
+            }
+        }
+    },
+    "lowSpaceWarningContinue": "Continue anyway",
+    "proximityStatusEnabled": "Enabled",
+    "proximityStatusDisabled": "Disabled",
+    "proximityStatusUnknown": "Unknown",
+    "proximityEnable": "Enable",
+    "disable": "Disable",
+    "proximityDisable2h": "Disable for 2 hours",
+    "proximityDisable4h": "Disable for 4 hours",
+    "proximityDisable8h": "Disable for 8 hours",
+    "proximityDisableNoLimit": "Disable (no limit)",
+  "updatesTitle": "Application updates",
+  "updatesChannel": "Update channel",
+  "updatesChannelHint": "Nightly builds may be less stable. Switching channels can offer an older version.",
+  "updatesCheckOnStartup": "Check for updates on startup",
+  "updatesLoading": "Loading update status…",
+  "updatesIdle": "Check for a new version of YAAS.",
+  "updatesChecking": "Checking for updates…",
+  "updatesAvailable": "An update is available",
+  "updatesUpToDate": "You’re up to date.",
+  "updatesDownloading": "Downloading update…",
+  "updatesReady": "Update ready to install",
+  "updatesCheck": "Check for updates",
+  "updatesCheckAgain": "Check again",
+  "updatesDownload": "Download update",
+  "updatesInstall": "Install and restart",
+  "updatesRestartHint": "YAAS will close to install the update, then reopen.",
+  "updatesReleaseNotes": "Release notes",
+  "updatesReleaseLink": "View release on GitHub",
+  "updatesUnavailable": "Automatic installation is unavailable",
+  "updatesErrorDetails": "Error details",
+  "updatesView": "View update",
+  "updatesDismiss": "Dismiss update notification",
+  "updatesError": "The update could not be completed.",
+  "updatesSaving": "Saving update preferences…"
+}

@@ -1,0 +1,930 @@
+{
+    "@@locale": "ru",
+    "appTitle": "YAAS",
+    "navHome": "Главная",
+    "navManage": "Управление",
+    "navDownload": "Загрузка",
+    "navSideload": "Установка",
+    "navBackups": "Бэкапы",
+    "navSettings": "Настройки",
+    "navLogs": "Журнал",
+    "navAbout": "О программе",
+    "buildChannelStable": "Стабильный выпуск",
+    "buildChannelNightly": "Ночная сборка",
+    "buildChannelDevelopment": "Сборка для разработки",
+    "ciBuildIdentity": "CI {run}.{attempt}",
+    "@ciBuildIdentity": {
+        "placeholders": {
+            "run": { "type": "String" },
+            "attempt": { "type": "String" }
+        }
+    },
+    "aboutCommit": "Коммит",
+    "aboutUnknown": "неизвестно",
+    "aboutBuildInfoLoading": "Загрузка сведений о сборке…",
+    "aboutCoreDetails": "Сведения о ядре",
+    "aboutBuiltAt": "Дата сборки: {time}",
+    "@aboutBuiltAt": { "placeholders": { "time": { "type": "String" } } },
+    "aboutBuildProfile": "Профиль: {profile}",
+    "@aboutBuildProfile": { "placeholders": { "profile": { "type": "String" } } },
+    "aboutCompiler": "Компилятор: {compiler}",
+    "@aboutCompiler": { "placeholders": { "compiler": { "type": "String" } } },
+    "navDownloads": "Загрузки",
+    "settingsTitle": "Настройки",
+    "settingsErrorLoading": "Ошибка загрузки настроек",
+    "settingsResetToDefaults": "Сбросить по умолчанию",
+    "settingsRevertChanges": "Отменить",
+    "settingsUnsavedChanges": "Есть несохранённые изменения",
+    "settingsSaveChanges": "Сохранить",
+    "settingsSaveError": "Не удалось сохранить настройки: {error}",
+    "@settingsSaveError": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "settingsSectionGeneral": "Общие",
+    "settingsLanguage": "Язык",
+    "settingsNavigationRailLabels": "Подписи панели навигации",
+    "settingsNavigationRailLabelsSelected": "Только для выбранной страницы",
+    "settingsNavigationRailLabelsAll": "Для всех страниц",
+    "settingsStartupPage": "Стартовая страница",
+    "settingsSystemDefault": "Системный",
+    "languageEnglish": "Английский",
+    "languageRussian": "Русский",
+    "settingsSectionStorage": "Хранилище",
+    "settingsDownloadsLocation": "Папка загрузок",
+    "settingsBackupsLocation": "Папка бэкапов",
+    "settingsSectionAdb": "ADB",
+    "settingsAdbPath": "Путь к ADB",
+    "settingsPreferredConnection": "Предпочтительный тип подключения",
+    "settingsConnectionUsb": "USB",
+    "settingsConnectionWireless": "Беспроводной",
+    "settingsMdnsAutoConnect": "Автоподключение ADB по Wi‑Fi",
+    "settingsMdnsAutoConnectHelp": "Обнаруживать устройства через mDNS в локальной сети и автоматически выполнять 'adb connect'. Изменение вступит в силу после перезапуска.",
+    "settingsAutoReinstallOnConflict": "Автопереустановка при конфликте версий",
+    "settingsAutoReinstallOnConflictHelp": "Автоматически создавать бэкап, переустанавливать и восстанавливать при конфликте версий (откат или несовместимое обновление). Требуется отладочная версия приложения.",
+    "settingsAutoBackupOnUninstall": "Создавать бэкап данных приложения перед удалением",
+    "settingsAutoBackupOnUninstallHelp": "Создавать бэкап доступных данных перед удалением приложения. Внутренние данные копируются только если к ним есть доступ. При ошибке создания бэкапа удаление отменяется.",
+  "settingsSectionDownloader": "Загрузчик",
+  "preparingDownloader": "Подготовка загрузчика...",
+  "downloadingRcloneFiles": "Загрузка файлов rclone",
+  "installDownloaderConfig": "Установить локальную конфигурацию",
+  "installDownloaderConfigFromUrl": "Управлять источниками",
+  "settingsSelectDownloaderConfig": "Выберите downloader.json",
+  "downloaderConfigId": "ID источника: {id}",
+  "@downloaderConfigId": {
+    "placeholders": {
+      "id": {
+        "type": "String",
+        "example": "vrg-rus"
+      }
+    }
+  },
+  "downloaderConfigFromUrlTitle": "Управление источниками загрузчика",
+  "downloaderConfigFromUrlDescription": "Выберите активный источник или добавьте новый по URL.",
+  "downloaderSourcesListTitle": "Установленные источники",
+  "downloaderSourcesEmpty": "Источники загрузчика ещё не добавлены.",
+  "downloaderSourcesAddTitle": "Добавить источник",
+  "downloaderSourcesRefreshTooltip": "Обновить все источники",
+  "downloaderSourceRemoveTitle": "Удалить источник загрузчика",
+  "downloaderSourceRemoveConfirm": "Удалить \"{name}\"?",
+  "@downloaderSourceRemoveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "downloaderSourceRemoveTooltip": "Удалить \"{name}\"",
+  "@downloaderSourceRemoveTooltip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "downloaderSourceNoSelection": "Активный источник не выбран",
+  "downloaderSourceInvalid": "Некорректный источник",
+  "downloaderConfigTemplateVrgRus": "VR Games RUS",
+  "downloaderConfigTemplateVrgRusHint": "Только для стран СНГ",
+  "downloaderConfigTemplateNif": "NIF",
+  "downloaderConfigTemplateNifHint": "Приватный доступ",
+  "downloaderConfigTemplateCustom": "Произвольный URL",
+  "downloaderConfigUrlLabel": "URL конфигурации",
+  "downloaderConfigUrlInvalid": "Введите корректный URL, начинающийся с http(s)",
+  "downloaderConfigUrlShow": "Показать полный URL",
+  "downloaderConfigUrlHide": "Скрыть чувствительные части URL",
+  "downloaderConfigVrgRusTestButton": "Проверить доступ",
+  "downloaderConfigVrgRusTestOk": "Доступ ОК.",
+  "downloaderConfigVrgRusTestError": "Ошибка ({code}): {error}",
+  "@downloaderConfigVrgRusTestError": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "downloaderConfigVrgRusTestLocation": "Расположение IP: {country}, {org}",
+  "@downloaderConfigVrgRusTestLocation": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "org": {
+        "type": "String"
+      }
+    }
+  },
+  "downloaderConfigVrgRusTestRequiredTooltip": "Сначала пройдите проверку доступа, либо выберите другой сервер.",
+  "downloaderConfigNotConfiguredTitle": "Облачный загрузчик не настроен",
+  "downloaderConfigNotConfiguredDesc": "Добавьте источник загрузчика, чтобы включить загрузку приложений из облака.",
+  "downloaderConfigInstallButton": "Добавить",
+  "downloaderConfigInstalling": "Установка...",
+  "downloaderConfigInstallFailed": "Не удалось добавить источник загрузчика",
+  "loadingApps": "Загрузка списка приложений...",
+    "loadingAppsSlowHint": "Загрузка занимает слишком долго? Можете попробовать другое хранилище.",
+    "loadingAppsSlowHintButton": "Выбрать хранилище",
+    "settingsSectionAppearance": "Оформление",
+    "settingsUseSystemColor": "Использовать системный цвет",
+    "settingsSeedColor": "Акцентный цвет",
+    "settingsTheme": "Тема",
+    "themeAuto": "Авто",
+    "themeDark": "Тёмная",
+    "themeLight": "Светлая",
+    "colorDeepPurple": "Фиолетовый (тёмный)",
+    "colorIndigo": "Индиго",
+    "colorBlue": "Синий",
+    "colorCyan": "Бирюзовый",
+    "colorTeal": "Морская волна",
+    "colorGreen": "Зелёный",
+    "colorLime": "Лаймовый",
+    "colorAmber": "Янтарный",
+    "colorOrange": "Оранжевый",
+    "colorDeepOrange": "Оранжевый (тёмный)",
+    "colorRed": "Красный",
+    "colorPink": "Розовый",
+    "colorPurple": "Пурпурный",
+    "colorBrown": "Коричневый",
+    "colorBlueGrey": "Серо-синий",
+    "settingsRclonePath": "Путь к Rclone",
+    "settingsRcloneRemote": "Rclone хранилище",
+    "settingsCustomRemoteName": "Другое имя хранилища",
+    "settingsCustomInput": "[Другое]",
+    "settingsCustomColorHint": "Введите 6-значный HEX-цвет (например, FF5733)",
+    "settingsInvalidHexColor": "Неверный HEX-цвет",
+    "settingsNoRemotesFound": "Хранилища не найдены",
+    "settingsFailedToLoadRemotes": "Не удалось перечислить хранилища",
+    "settingsBandwidthLimit": "Ограничение скорости",
+    "settingsBandwidthHelper": "Значение в КиБ/с или с суффиксами B|K|M|G|T|P и др. (нажмите для справки)",
+    "settingsDownloadsCleanup": "Очистка загрузок",
+    "settingsDownloadMode": "Режим загрузки",
+    "settingsDownloadModeStaged": "По частям (параллельно, затем распаковка)",
+    "settingsDownloadModeStreamed": "Потоковый (загрузка во время распаковки)",
+    "settingsDownloadModeHelp": "Режим по частям обычно быстрее, но на время загрузки требует примерно вдвое больше свободного места, чем размер приложения. Потоковый режим медленнее, но использует меньше временного места на диске.",
+    "settingsWriteLegacyReleaseJson": "Создавать устаревший release.json",
+    "settingsWriteLegacyReleaseJsonHelp": "Сохранять release.json в старом формате для совместимости со QLoader",
+    "settingsCleanupDeleteAfterInstall": "Удалять после установки",
+    "settingsCleanupKeepOneVersion": "Хранить одну версию",
+    "settingsCleanupKeepTwoVersions": "Хранить две версии",
+    "settingsCleanupKeepAllVersions": "Хранить все версии",
+    "settingsCleanupTiming": "Выполнять очистку",
+    "settingsCleanupAfterInstall": "После установки",
+    "settingsCleanupAfterDownload": "После загрузки",
+    "settingsFavorites": "Избранное",
+    "settingsDownloaderSource": "Источник загрузчика",
+    "settingsBrowse": "Обзор",
+    "selectLabel": "Выберите: {label}",
+    "@selectLabel": {
+        "placeholders": {
+            "label": {
+                "type": "String"
+            }
+        }
+    },
+    "selectLabelDirectory": "Выберите папку: {label}",
+    "@selectLabelDirectory": {
+        "placeholders": {
+            "label": {
+                "type": "String"
+            }
+        }
+    },
+    "couldNotOpenUrl": "Не удалось открыть {url}",
+    "@couldNotOpenUrl": {
+        "placeholders": {
+            "url": {
+                "type": "String"
+            }
+        }
+    },
+    "statusAdb": "Статус ADB: {status}",
+    "@statusAdb": {
+        "placeholders": {
+            "status": {
+                "type": "String",
+                "example": "Сервер запущен"
+            }
+        }
+    },
+    "statusAdbServerNotRunning": "ADB сервер не запущен",
+    "statusAdbServerStarting": "Запуск ADB сервера",
+    "statusAdbServerStartFailed": "Не удалось запустить ADB сервер",
+    "statusAdbNoDevices": "Нет найденных устройств",
+    "statusAdbDevicesAvailable": "Доступны устройства ({count})",
+    "@statusAdbDevicesAvailable": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "statusAdbConnected": "Устройство подключено",
+    "statusAdbDeviceUnauthorized": "Устройство не авторизовано",
+    "statusAdbStateDevice": "Готово",
+    "statusAdbStateOffline": "Оффлайн",
+    "statusAdbStateBootloader": "Bootloader",
+    "statusAdbStateRecovery": "Режим восстановления",
+    "statusAdbStateNoPermissions": "Нет разрешений",
+    "statusAdbStateSideload": "Sideload",
+    "statusAdbStateAuthorizing": "Авторизация",
+    "statusAdbStateUnknown": "Неизвестно",
+    "statusAdbUnknown": "Неизвестно",
+    "statusDeviceInfo": "Устройство: {name}\nСерийный номер: {serial}",
+    "@statusDeviceInfo": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "serial": {
+                "type": "String"
+            }
+        }
+    },
+    "statusDeviceInfoWireless": "Устройство: {name}\nАдрес: {address}\nСерийный номер: {serial}",
+    "@statusDeviceInfoWireless": {
+        "placeholders": {
+            "name": {"type": "String"},
+            "address": {"type": "String"},
+            "serial": {"type": "String"}
+        }
+    },
+    "storageTooltip": "{available} свободно из {total}",
+    "@storageTooltip": {
+        "placeholders": {
+            "available": {
+                "type": "String"
+            },
+            "total": {
+                "type": "String"
+            }
+        }
+    },
+    "activeTasks": "{count, plural, one {{count} активная задача} few {{count} активные задачи} many {{count} активных задач} other {{count} активных задач}}",
+    "@activeTasks": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "activeTasksExitTitle": "Задачи ещё выполняются",
+    "activeTasksExitMessage": "{count, plural, one {При закрытии YAAS будет отменена {count} активная задача. Всё равно выйти?} few {При закрытии YAAS будут отменены {count} активные задачи. Всё равно выйти?} many {При закрытии YAAS будут отменены {count} активных задач. Всё равно выйти?} other {При закрытии YAAS будут отменены {count} активных задач. Всё равно выйти?}}",
+    "@activeTasksExitMessage": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "exitAndCancelTasks": "Выйти",
+    "cancellingTasksBeforeExit": "Отмена задач...",
+    "viewTasks": "Задачи",
+    "refreshAllData": "Обновить все данные",
+    "noDeviceConnected": "Устройство не подключено",
+    "dragDropDropToInstall": "Перетащите для установки/восстановления",
+    "dragDropNoDevice": "Устройство не подключено",
+    "dragDropHintConnected": "Перетащите APK/директорию приложения для установки или папку бэкапа для восстановления",
+    "dragDropHintDisconnected": "Подключите устройство, чтобы использовать перетаскивание",
+    "dragDropInvalidDir": "Папка не является корректной директорией приложения или бэкапом",
+    "dragDropInvalidFile": "Файл не является корректным APK",
+    "dragDropDownloaderConfigTitle": "Конфиг загрузчика",
+    "dragDropDownloaderConfigHint": "Перетащите downloader.json, чтобы установить или обновить конфигурацию загрузчика",
+    "deviceCasting": "Трансляция",
+    "deviceStartCasting": "Начать",
+    "castingWirelessUnsupported": "Трансляция пока не поддерживается для беспроводных устройств. Подключите шлем по USB.",
+    "castingRequiresDownloadTitle": "Требуется Meta Quest Casting",
+    "castingRequiresDownloadPrompt": "Для этой операции нужен инструмент Meta Quest Casting. Скачать сейчас?",
+    "castingToolTitle": "Meta Quest Casting",
+    "castingToolDownloadUpdate": "Скачать / Обновить",
+    "castingToolInstallUpdateTitle": "Установка / Обновление Casting",
+    "castingToolInstallUpdateDesc": "Это загрузит инструмент Meta Quest Casting и установит его в папку данных приложения.",
+    "castingToolDownloading": "Загрузка инструмента Casting...",
+    "castingToolStatusInstalled": "Установлено",
+    "castingToolStatusNotInstalled": "Не установлено",
+    "castingToolRefresh": "Обновить",
+    "castStop": "Остановить",
+    "castConnecting": "Подключение...",
+    "castReconnecting": "Переподключение...",
+    "settingsSectionExperimental": "Экспериментальные",
+    "settingsExperimentalNativeCast": "Нативная трансляция",
+    "settingsExperimentalNativeCastWarning": "В разработке: возможны проблемы с производительностью и стабильностью. Ограниченная функциональность.",
+    "connectDeviceToInstall": "Подключите устройство, чтобы устанавливать приложения",
+    "connectDeviceToRestore": "Подключите устройство, чтобы восстанавливать бэкапы",
+    "batteryDumpCopied": "Состояние батареи скопировано в буфер обмена",
+    "batteryDumpFailed": "Не удалось получить состояние батареи",
+    "commonSuccess": "Успешно",
+    "commonError": "Ошибка",
+    "diagnosticsTitle": "Диагностика подключения",
+    "diagnosticsAdbServer": "Сервер ADB",
+    "diagnosticsDevices": "Устройства",
+    "diagnosticsAuthorization": "Авторизация",
+    "diagnosticsActiveDevice": "Активное устройство",
+    "diagnosticsAdbPath": "Путь к ADB",
+    "diagnosticsServerNotRunningDesc": "Сервер ADB не запущен. Убедитесь, что ADB установлен и доступен в PATH, либо укажите путь к ADB в настройках.",
+    "diagnosticsServerStartingDesc": "Запуск сервера ADB...",
+    "diagnosticsServerStartFailedDesc": "Не удалось запустить сервер ADB. Проверьте путь к ADB в настройках и просмотрите логи.",
+    "diagnosticsServerRunningDesc": "Сервер ADB запущен.",
+    "diagnosticsNoDevicesDesc": "Устройства не обнаружены. Включите ADB/режим разработчика и подключите устройство по USB.",
+    "diagnosticsDevicesAvailableDesc": "Обнаружено устройств ({count})",
+    "@diagnosticsDevicesAvailableDesc": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "diagnosticsUnauthorizedDesc": "Устройство не авторизовано. Подтвердите запрос авторизации на устройстве.",
+    "diagnosticsAuthorizedDesc": "Устройство авторизовано.",
+    "diagnosticsConnectedDesc": "Устройство подключено и готово.",
+    "diagnosticsUnknownDesc": "Неизвестное состояние.",
+    "diagnosticsConfiguredPath": "Указанный путь: {path}",
+    "@diagnosticsConfiguredPath": {
+        "placeholders": {
+            "path": {
+                "type": "String"
+            }
+        }
+    },
+    "diagnosticsUsingSystemPath": "Используется системный PATH",
+    "commonYes": "Да",
+    "commonNo": "Нет",
+    "deviceActions": "Действия с устройством",
+    "deviceProximitySensor": "Датчик приближения",
+    "disableProximitySensor": "Отключить датчик приближения",
+    "enableProximitySensor": "Включить датчик приближения",
+    "deviceGuardian": "Guardian",
+    "guardianSuspend": "Приостановить Guardian",
+    "guardianResume": "Возобновить Guardian",
+    "guardianStatusSuspended": "Приостановлен",
+    "guardianStatusActive": "Активен",
+    "deviceWirelessAdb": "Беспроводной ADB",
+    "deviceEnableWirelessAdb": "Включить ADB по Wi‑Fi",
+    "deviceDisableWirelessAdb": "Выключить ADB по Wi-Fi",
+    "deviceStorageConnection": "Подключeние хранилища",
+    "deviceStorageConnectionTooltip": "Подключить хранилище через MTP.",
+    "deviceStorageResetTooltip": "Сбросить функции USB.",
+    "deviceStorageStatusConnected": "Подключено",
+    "deviceStorageStatusDisconnected": "Отключено",
+    "deviceStorageStatusUnknown": "Неизвестно",
+    "deviceStorageConnectedMessage": "MTP включен. USB будет перезапущен.",
+    "deviceStorageResetMessage": "Функции USB сброшены. USB будет перезапущен.",
+    "deviceStorageConnectionFailed": "Не удалось обновить подключение хранилища.",
+    "usbSpeedLabel": "Скорость USB",
+    "copiedToClipboard": "Скопировано в буфер обмена",
+    "clickToCopy": "Нажмите, чтобы скопировать",
+    "clickToCopyFullSha": "Нажмите, чтобы скопировать полный SHA",
+    "clickToCopyBatteryDetails": "Нажмите, чтобы скопировать сведения о батарее",
+    "detailsPackageName": "Имя пакета:",
+    "detailsVersion": "Версия:",
+    "detailsVersionCode": "Код версии:",
+    "detailsIsVr": "VR-приложение:",
+    "detailsIsLaunchable": "Запускаемое:",
+    "detailsIsSystem": "Системное:",
+    "detailsStorageUsage": "Использование хранилища:",
+    "detailsApp": "Приложение:",
+    "detailsData": "Данные:",
+    "detailsCache": "Кэш:",
+    "detailsTotal": "Итого:",
+    "detailsRating": "Рейтинг:",
+    "detailsReviewsTitle": "Отзывы",
+    "detailsReviewsUnavailable": "Отзывы недоступны для этого приложения.",
+    "detailsReviewsError": "Не удалось загрузить отзывы.",
+    "detailsReviewsEmpty": "Отзывов пока нет.",
+    "detailsDeveloperResponse": "Ответ разработчика",
+    "detailsReviewHelpful": "Полезно",
+    "detailsReviewHelpfulCount": "{count, plural, one {{count} человек считает это полезным} few {{count} человека считают это полезным} many {{count} человек считают это полезным} other {{count} человек считают это полезным}}",
+    "@detailsReviewHelpfulCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "reviewsSortBy": "Сортировать по",
+    "reviewsSortHelpful": "Самые полезные",
+    "reviewsSortNewest": "Самые новые",
+    "previous": "Назад",
+    "next": "Вперёд",
+    "reviewsReadAll": "Посмотреть все отзывы",
+    "commonCopy": "Копировать",
+    "commonClose": "Закрыть",
+    "commonCancel": "Отмена",
+    "commonDownload": "Загрузить",
+    "availableVersions": "Доступные версии",
+    "installNewerVersion": "Установить более новую версию",
+    "reinstallThisVersion": "Переустановить эту версию",
+    "holdShiftToReinstall": "Удерживайте Shift для переустановки",
+    "cannotDowngrade": "Нельзя откатиться на более старую версию",
+    "newerVersion": "Более новая версия",
+    "sameVersion": "Эта же версия",
+    "olderVersion": "Более старая версия",
+    "update": "Обновить",
+    "install": "Установить",
+    "checkForUpdates": "Проверить обновления",
+    "noMatchingCloudApp": "Нет подходящего приложения в облачном репозитории",
+    "updateTo": "Обновить до {to}",
+    "@updateTo": {
+        "placeholders": {
+            "to": {
+                "type": "String"
+            }
+        }
+    },
+    "downgradeAppTitle": "Откат приложения",
+    "downgradeConfirmMessage": "Сделать попытку отката до версии {versionCode}? Это может вызвать проблемы.",
+    "@downgradeConfirmMessage": {
+        "placeholders": {
+            "versionCode": {
+                "type": "String"
+            }
+        }
+    },
+    "downgradeWithBackupConfirmMessage": "Сделать попытку отката до версии {versionCode}? Это может вызвать проблемы.\n\nМы попробуем сохранить и восстановить данные приложения.",
+    "@downgradeWithBackupConfirmMessage": {
+        "placeholders": {
+            "versionCode": {
+                "type": "String"
+            }
+        }
+    },
+    "downgradeClearDataConfirmMessage": "Откатить до версии {versionCode}?\n\nДанные приложения будут удалены.",
+    "@downgradeClearDataConfirmMessage": {
+        "placeholders": {
+            "versionCode": {
+                "type": "String"
+            }
+        }
+    },
+    "downgradeClearData": "Очистить данные",
+    "holdShiftToDowngrade": "Удерживайте Shift для отката до {to}",
+    "@holdShiftToDowngrade": {
+        "placeholders": {
+            "to": {
+                "type": "String"
+            }
+        }
+    },
+    "downgradeToThisVersion": "Откатить до этой версии",
+    "downgradeTo": "Откатить до {to}",
+    "@downgradeTo": {
+        "placeholders": {
+            "to": {
+                "type": "String"
+            }
+        }
+    },
+    "holdShiftToViewVersions": "Удерживайте Shift для просмотра версий",
+    "noAppsInCategory": "Нет приложений в этой категории",
+    "appDetails": "Сведения о приложении",
+    "launch": "Запустить",
+    "forceStop": "Принудительно остановить",
+    "backupApp": "Создать бэкап",
+    "backup": "Бэкап",
+    "uninstall": "Удалить",
+    "segmentVrApps": "VR-приложения ({count})",
+    "@segmentVrApps": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "segmentOtherApps": "Другие приложения ({count})",
+    "@segmentOtherApps": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "segmentSystemApps": "Системные и скрытые ({count})",
+    "@segmentSystemApps": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "noAppsFound": "Приложений не найдено",
+    "noAppsAvailable": "Нет доступных приложений",
+    "copyFullName": "Скопировать полное имя",
+    "copyPackageName": "Скопировать имя пакета",
+    "addToFavorites": "Добавить в избранное",
+    "removeFromFavorites": "Убрать из избранного",
+    "clearFavorites": "Очистить избранное",
+    "clearFavoritesTitle": "Очистить избранное",
+    "clearFavoritesConfirm": "Удалить все приложения из избранного?",
+    "sizeAndDate": "Размер: {size} • Обновлено: {date}",
+    "@sizeAndDate": {
+        "placeholders": {
+            "size": {
+                "type": "String"
+            },
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "downloadToComputer": "Скачать",
+    "downloadAndInstall": "Скачать и установить",
+    "downloadAndInstallNotConnected": "Скачать и установить (не подключено)",
+    "cloudStatusInstalled": "Установлено",
+    "cloudStatusNewerVersion": "Версия новее",
+    "cloudStatusOlderVersion": "Версия старше",
+    "cloudStatusTooltip": "Установлено{installedCode} - Облако {cloudCode}",
+    "@cloudStatusTooltip": {
+        "placeholders": {
+            "installedCode": {"type": "String"},
+            "cloudCode": {"type": "String"}
+        }
+    },
+    "sortBy": "Сортировать по",
+    "sortNameAsc": "Имя A → Z",
+    "sortNameDesc": "Имя Z → A",
+    "sortDateOldest": "Сначала старые",
+    "sortDateNewest": "Сначала новые",
+    "sortSizeSmallest": "Размер ↑",
+    "sortSizeLargest": "Размер ↓",
+    "sortNameAscDescription": "Имя, от A до Z",
+    "sortNameDescDescription": "Имя, от Z до A",
+    "sortSizeSmallestDescription": "Размер, сначала меньшие",
+    "sortSizeLargestDescription": "Размер, сначала большие",
+    "sortUpdateAvailableFirst": "Обновления (сначала доступные)",
+    "sortUpdateUnavailableFirst": "Обновления (сначала недоступные)",
+    "sortRelevance": "Релевантность",
+    "showUpdatesFirst": "Показывать обновления первыми",
+    "searchAppsHint": "Поиск приложений...",
+    "clearSearch": "Очистить поиск",
+    "search": "Поиск",
+    "showFavoritesOnly": "Показывать только избранные",
+    "showingFavoritesOnly": "Показаны только избранные",
+    "showAllItems": "Показать все",
+    "showOnlySelectedItems": "Показать только выбранные",
+    "filterNoItems": "Фильтр (ничего не выбрано)",
+    "selectedSummary": "Выбрано: {count} • Итого: {total}",
+    "@selectedSummary": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "total": {
+                "type": "String"
+            }
+        }
+    },
+    "downloadSelected": "Скачать выбранные",
+    "installSelected": "Установить выбранные",
+    "addSelectedToFavorites": "Добавить в избранное",
+    "removeSelectedFromFavorites": "Убрать из избранного",
+    "clearSelection": "Очистить выбор",
+    "errorLoadingApps": "Ошибка загрузки списка",
+    "retry": "Повторить",
+    "availableApps": "Доступные приложения",
+    "installedAppsTitle": "Установленные приложения",
+    "underConstruction": "В разработке",
+    "multiSelect": "Множественный выбор",
+    "refresh": "Обновить",
+    "refreshAppsList": "Обновить список приложений",
+    "showingSelectedOnly": "Показаны только выбранные",
+    "homeSerialNumber": "Серийный номер",
+    "homeFreeSpace": "Свободное место",
+    "deviceTitle": "Устройство",
+    "leftController": "Левый контроллер",
+    "rightController": "Правый контроллер",
+    "headset": "Гарнитура",
+    "deviceActionsTooltip": "Действия с устройством",
+    "statusLabel": "Статус",
+    "controllerStatusNotConnected": "Не подключено",
+    "controllerStatusActive": "Активно",
+    "controllerStatusInactive": "Неактивно",
+    "controllerStatusDisabled": "Отключено",
+    "controllerStatusSearching": "Поиск",
+    "controllerStatusUnknown": "Неизвестно",
+    "batteryLabel": "Батарея",
+    "chargingLabel": "заряжается",
+    "homeChargingLabel": "Заряжается",
+    "powerOffDevice": "Выключить устройство",
+    "powerOffConfirm": "Вы уверены, что хотите выключить устройство?",
+    "powerOffMenu": "Выключить...",
+    "rebootMenu": "Перезагрузить...",
+    "rebootOptions": "Параметры перезагрузки",
+    "rebootNormal": "Обычная",
+    "rebootBootloader": "Загрузчик",
+    "rebootRecovery": "Recovery",
+    "rebootFastboot": "Fastboot",
+    "rebootDevice": "Перезагрузить устройство",
+    "rebootNowConfirm": "Перезагрузить устройство сейчас?",
+    "rebootToBootloader": "Перезагрузить в загрузчик",
+    "rebootToBootloaderConfirm": "Перезагрузить устройство в загрузчик?",
+    "rebootToRecovery": "Перезагрузить в recovery",
+    "rebootToRecoveryConfirm": "Перезагрузить устройство в recovery?",
+    "rebootToFastboot": "Перезагрузить в fastboot",
+    "rebootToFastbootConfirm": "Перезагрузить устройство в fastboot?",
+    "commonConfirm": "Подтвердить",
+    "delete": "Удалить",
+    "remove": "Убрать",
+    "restore": "Восстановить",
+    "mute": "Выключить звук",
+    "unmute": "Включить звук",
+    "close": "Закрыть",
+    "pause": "Пауза",
+    "checkingTrailerAvailability": "Проверка доступности трейлера...",
+    "trailerAvailable": "Трейлер доступен",
+    "noTrailer": "Трейлер не доступен",
+    "backupsTitle": "Бэкапы",
+    "openBackupsFolder": "Открыть папку бэкапов",
+    "openDownloadsFolder": "Открыть папку загрузок",
+    "downloadsTitle": "Загрузки",
+    "deleteAllDownloads": "Удалить все загрузки",
+    "deleteAllDownloadsTitle": "Удалить все загрузки",
+    "deleteAllDownloadsConfirm": "Вы уверены, что хотите удалить все загрузки?",
+    "deleteAllDownloadsResult": "Удалено {removed}, пропущено {skipped}",
+    "@deleteAllDownloadsResult": {
+        "placeholders": {
+            "removed": {
+                "type": "String"
+            },
+            "skipped": {
+                "type": "String"
+            }
+        }
+    },
+    "deleteDownloadTitle": "Удалить загрузку",
+    "deleteDownloadConfirm": "Удалить \"{name}\"?",
+    "@deleteDownloadConfirm": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "downloadDeletedTitle": "Загрузка удалена",
+    "noBackupsFound": "Бэкапы не найдены.",
+    "noDownloadsFound": "Загрузки не найдены.",
+    "unsupportedPlatform": "Платформа не поддерживается",
+    "folderPathCopied": "Путь к папке скопирован в буфер обмена",
+    "unableToOpenFolder": "Не удалось открыть папку: {path}",
+    "@unableToOpenFolder": {
+        "placeholders": {
+            "path": {
+                "type": "String"
+            }
+        }
+    },
+    "openFolderTooltip": "Открыть папку",
+    "unknownTime": "Неизвестное время",
+    "partAPK": "APK",
+    "partPrivate": "Приватные",
+    "partShared": "Общие",
+    "partOBB": "OBB",
+    "noPartsDetected": "Компоненты не обнаружены",
+    "deleteBackupTitle": "Удалить бэкап",
+    "deleteBackupConfirm": "Удалить \"{name}\"?",
+    "@deleteBackupConfirm": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "backupDeletedTitle": "Бэкап удалён",
+    "fatalErrorTitle": "Критическая ошибка",
+    "exitApplication": "Выход из приложения",
+    "errorCopied": "Сообщение об ошибке скопировано",
+    "copyError": "Копировать ошибку",
+    "selectAppDirectoryTitle": "Выберите папку приложения",
+    "selectApkFileTitle": "Выберите файл APK",
+    "selectedInvalidDir": "Выбранный путь не является директорией приложения",
+    "selectedInvalidApk": "Выбранный путь не является корректным APK",
+    "singleApk": "Один APK",
+    "appDirectory": "Папка приложения",
+    "appDirectoryPath": "Путь к папке приложения",
+    "apkFilePath": "Путь к файлу APK",
+    "pathHintDirectory": "Выберите или введите путь к папке приложения",
+    "pathHintApk": "Выберите или введите путь к файлу APK",
+    "directoryRequirements": "Директория должна содержать APK и при необходимости папку данных OBB или файл install.txt.",
+    "proTipDragDrop": "Подсказка: можно перетащить APK или папку приложения в любое место приложения для установки.",
+    "addedToQueue": "Добавлено в очередь!",
+    "sideloadApp": "Установить из папки",
+    "installApk": "Установить APK",
+    "tasksTitle": "Задачи",
+    "tasksTabActive": "Активные",
+    "tasksTabRecent": "Недавние",
+    "tasksEmptyActive": "Нет активных задач",
+    "tasksEmptyRecent": "Нет недавних задач",
+    "clearRecentTasks": "Очистить недавние задачи",
+    "failedTasks": "{count, plural, one {{count} неудачная задача} few {{count} неудачные задачи} many {{count} неудачных задач} other {{count} неудачных задач}}",
+    "@failedTasks": {
+        "description": "Failed tasks count in status bar",
+        "placeholders": {
+            "count": {"type": "int"}
+        }
+    },
+    "cancelTask": "Отменить задачу",
+    "taskKindDownload": "Скачать",
+    "taskKindDownloadInstall": "Скачать и установить",
+    "taskKindInstallApk": "Установить APK",
+    "taskKindInstallLocalApp": "Установить из папки",
+    "taskKindUninstall": "Удалить",
+    "taskKindBackupApp": "Создание бэкапа",
+    "taskKindRestoreBackup": "Восстановление из бэкапа",
+    "taskKindDonateApp": "Пожертвование",
+    "taskStatusWaiting": "Ожидание",
+    "taskStatusRunning": "Выполняется",
+    "taskStatusCompleted": "Завершено",
+    "taskStatusFailed": "Ошибка",
+    "taskStatusCancelled": "Отменено",
+    "taskUnknown": "Неизвестно",
+    "backupOptionsTitle": "Параметры бэкапа",
+    "backupSelectParts": "Выберите части для бэкапа:",
+    "backupAppData": "Данные приложения",
+    "backupApk": "APK",
+    "backupObbFiles": "Файлы OBB",
+    "backupNameSuffix": "Суффикс имени (необязательно)",
+    "backupNameSuffixHint": "например: перед обновлением",
+    "startBackup": "Создать бэкап",
+    "logsSearchTooltip": "Ищите по уровню, сообщению, цели или ID промежутка. Примеры: \"error\", \"info\", \"adb\", \"connect\", \"13\"",
+    "logsSearchHint": "Поиск в логах...",
+    "clearCurrentLogs": "Очистить текущие логи",
+    "exportLogs": "Экспорт логов",
+    "openLogsDirectory": "Открыть папку логов",
+    "videoLink": "Ссылка на видео",
+    "clearFilters": "Сбросить фильтры",
+    "noLogsToDisplay": "Нет логов для отображения",
+    "logsAppearHere": "Сообщения логов будут появляться здесь",
+    "logEntryCopied": "Запись лога скопирована",
+    "spanId": "ID промежутка",
+    "filterBySpanId": "Фильтровать логи по этому ID промежутка",
+    "spanTrace": "Трейс промежутков:",
+    "spansLabel": "Промежутки",
+    "logsSpanEventsTooltip": "Показывать/скрывать события создания и уничтожения промежутков. Промежутки отслеживают поток выполнения.",
+    "logsOpenNotSupported": "Платформа не поддерживается. Путь к папке логов скопирован: {path}",
+    "@logsOpenNotSupported": {
+        "placeholders": {
+            "path": {
+                "type": "String"
+            }
+        }
+    },
+    "logsOpenFailed": "Не удалось открыть папку логов (скопировано): {path}",
+    "@logsOpenFailed": {
+        "placeholders": {
+            "path": {
+                "type": "String"
+            }
+        }
+    },
+    "uninstallAppTitle": "Удалить приложение",
+    "uninstallConfirmMessage": "Удалить \"{app}\"?\n\nПриложение и его данные будут удалены.",
+    "@uninstallConfirmMessage": {
+        "placeholders": {
+            "app": {
+                "type": "String"
+            }
+        }
+    },
+    "uninstalledDone": "Удалено!",
+    "uninstallWithBackupConfirmMessage": "Удалить \"{app}\"?\n\nСначала попробуем создать бэкап данных приложения.",
+    "@uninstallWithBackupConfirmMessage": {
+        "placeholders": {
+            "app": {
+                "type": "String"
+            }
+        }
+    },
+    "uninstallSkipBackup": "Пропустить создание бэкапа",
+    "backingUpAndUninstalling": "Создание бэкапа и удаление...",
+    "uninstalling": "Удаление...",
+    "clearLogsTitle": "Очистить логи",
+    "clearLogsMessage": "Это действие очистит текущие логи. Его нельзя отменить.",
+    "commonClear": "Очистить",
+    "commonMoreActions": "Другие действия",
+    "logsCopied": "Скопировано логов: {count}",
+    "@logsCopied": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+        "downgradeAppsTitle": "Откат приложений",
+    "downgradeMultipleConfirmMessage": "Будут откатены следующие приложения. Это может вызвать проблемы.",
+    "downgradeMultipleWithBackupConfirmMessage": "Будут откатены следующие приложения. Это может вызвать проблемы.\n\nМы попробуем сохранить и восстановить их данные.",
+    "downgradeMultipleClearDataConfirmMessage": "Будут откатены следующие приложения.\n\nИх данные будут удалены.",
+    "downgradeItemFormat": "{name} ({installedCode} → {cloudCode})",
+    "@downgradeItemFormat": {
+        "placeholders": {
+            "name": {"type": "String"},
+            "installedCode": {"type": "String"},
+            "cloudCode": {"type": "String"}
+        }
+    },
+    "downloadedStatusNewerVersion": "Доступно обновление",
+    "downloadedStatusToolTip": "Нажмите для перехода к списку",
+    "downloadedStatusInstalled": "Установлено",
+    "downloadedStatusInstalledNewer": "Установлено новее",
+    "downloadedStatusInstalledOlder": "Установлено старше",
+    "emptyValue": "(пусто)",
+    "navDonate": "Донат",
+    "donateAppsDescription": "Выберите приложения которыми хотите поделиться (выгрузить) в сообщество",
+    "donateShowFiltered": "Показать скрытые",
+    "donateHideFiltered": "Скрыть отфильтрованные",
+    "donateFilterReasonBlacklisted": "В чёрном списке",
+    "donateFilterReasonRenamed": "Переименованный пакет",
+    "donateFilterReasonSystemUnwanted": "Системное/нежелательное",
+    "donateFilterReasonAlreadyExists": "Уже существует",
+    "donateFilterReasonAlreadyDonated": "Уже загружено",
+    "donateStatusNewApp": "Новое приложение",
+    "donateStatusNewerVersion": "Новая версия",
+    "donateDonateButton": "Загрузить",
+    "donateNoAppsAvailable": "Нет приложений для загрузки",
+    "donateNoAppsWithFilters": "Нет приложений, соответствующих фильтрам",
+    "donateLoadingCloudApps": "Загрузка списка приложений...",
+    "copyDisplayName": "Скопировать отображаемое имя",
+    "donateDownloaderNotAvailable": "Загрузчик не доступен",
+    "popularity": "Популярность",
+    "popularityDay1": "24ч",
+    "popularityDay7": "7 дней",
+    "popularityDay30": "30 дней",
+    "popularityPercent": "{percent}%",
+    "@popularityPercent": {
+        "placeholders": {
+            "percent": {"type": "int"}
+        }
+    },
+    "sortPopularityMost": "Самые популярные",
+    "sortPopularityLeast": "Наименее популярные",
+    "lowSpaceWarningTitle": "Мало места на устройстве",
+    "lowSpaceWarningMessage": "После установки на устройстве может остаться менее {threshold} свободного места (<={remaining}). Продолжить?",
+    "@lowSpaceWarningMessage": {
+        "placeholders": {
+            "threshold": {
+                "type": "String",
+                "example": "2 GB"
+            },
+            "remaining": {
+                "type": "String",
+                "example": "1.5 GB"
+            }
+        }
+    },
+    "lowSpaceWarningContinue": "Всё равно продолжить",
+    "proximityStatusEnabled": "Включён",
+    "proximityStatusDisabled": "Отключён",
+    "proximityStatusUnknown": "Неизвестно",
+    "proximityEnable": "Включить",
+    "disable": "Отключить",
+    "proximityDisable2h": "Отключить на 2 часа",
+    "proximityDisable4h": "Отключить на 4 часа",
+    "proximityDisable8h": "Отключить на 8 часов",
+    "proximityDisableNoLimit": "Отключить (без лимита)",
+  "updatesTitle": "Обновления приложения",
+  "updatesChannel": "Канал обновлений",
+  "updatesChannelHint": "Ночные сборки могут быть менее стабильными. При смене канала может быть предложена более старая версия.",
+  "updatesCheckOnStartup": "Проверять обновления при запуске",
+  "updatesLoading": "Загрузка состояния обновлений…",
+  "updatesIdle": "Проверьте наличие новой версии YAAS.",
+  "updatesChecking": "Проверка обновлений…",
+  "updatesAvailable": "Доступно обновление",
+  "updatesUpToDate": "У вас актуальная версия.",
+  "updatesDownloading": "Загрузка обновления…",
+  "updatesReady": "Обновление готово к установке",
+  "updatesCheck": "Проверить обновления",
+  "updatesCheckAgain": "Проверить снова",
+  "updatesDownload": "Скачать обновление",
+  "updatesInstall": "Установить и перезапустить",
+  "updatesRestartHint": "YAAS закроется для установки обновления, затем откроется снова.",
+  "updatesReleaseNotes": "Что нового",
+  "updatesReleaseLink": "Открыть релиз на GitHub",
+  "updatesUnavailable": "Автоматическая установка недоступна",
+  "updatesErrorDetails": "Подробности ошибки",
+  "updatesView": "Посмотреть обновление",
+  "updatesDismiss": "Скрыть уведомление об обновлении",
+  "updatesError": "Не удалось завершить обновление.",
+  "updatesSaving": "Сохранение настроек обновлений…"
+}
