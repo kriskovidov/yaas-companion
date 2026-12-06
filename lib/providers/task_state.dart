@@ -59,14 +59,18 @@ class TaskState extends ChangeNotifier {
           'completed' => TaskStatus.completed,
           'failed' => TaskStatus.failed,
           'cancelled' => TaskStatus.cancelled,
-          'queued' => TaskStatus.queued,
+          'queued' || 'waiting' => TaskStatus.waiting,
           _ => TaskStatus.running,
         };
         final kind = switch (t['kind']?.toString()) {
           'download' => TaskKind.download,
           'downloadInstall' => TaskKind.downloadInstall,
-          'backup' => TaskKind.backup,
+          'installApk' => TaskKind.installApk,
+          'installLocalApp' => TaskKind.installLocalApp,
+          'backup' || 'backupApp' => TaskKind.backupApp,
+          'restoreBackup' => TaskKind.restoreBackup,
           'uninstall' => TaskKind.uninstall,
+          'donateApp' => TaskKind.donateApp,
           _ => TaskKind.downloadInstall,
         };
         return TaskInfo(

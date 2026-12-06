@@ -40,15 +40,15 @@ enum TaskKind {
   download,
   downloadInstall,
   installApk,
-  sideload,
-  backup,
-  restore,
+  installLocalApp,
   uninstall,
-  donate,
+  backupApp,
+  restoreBackup,
+  donateApp,
 }
 
 enum TaskStatus {
-  queued,
+  waiting,
   running,
   completed,
   failed,
@@ -271,12 +271,24 @@ class AppDetails {
 }
 
 class AppReview {
-  final String? author;
-  final String? title;
-  final String? text;
-  final int? score;
+  final String? authorDisplayName;
+  final String? authorAlias;
+  final String? reviewTitle;
+  final String? reviewDescription;
+  final double? score;
   final String? date;
-  const AppReview({this.author, this.title, this.text, this.score, this.date});
+  final int? reviewHelpfulCount;
+  final String? developerResponse;
+  const AppReview({
+    this.authorDisplayName,
+    this.authorAlias,
+    this.reviewTitle,
+    this.reviewDescription,
+    this.score,
+    this.date,
+    this.reviewHelpfulCount,
+    this.developerResponse,
+  });
 }
 
 class AppDetailsResponse {

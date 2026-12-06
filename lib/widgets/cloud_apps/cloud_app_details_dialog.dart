@@ -1348,8 +1348,6 @@ class _CloudAppMediaState extends State<_CloudAppMedia> {
   bool _playing = false;
   bool _initializingVideo = false;
   VideoPlayerController? _controller;
-  CacheManager? _cacheManager;
-  String? _cacheDirPath;
   bool _checkingTrailer = false;
   bool _trailerAvailable = false;
   bool _muted = true;
@@ -1358,26 +1356,6 @@ class _CloudAppMediaState extends State<_CloudAppMedia> {
   @override
   void initState() {
     super.initState();
-    // Cache manager initialized when Rust provides cache path via provider
-  }
-
-  void _ensureCacheManager(String path) {
-    if (_cacheDirPath == path && _cacheManager != null) return;
-    final cacheDir = Directory(path);
-    final cacheInfoFile = File('$path${Platform.pathSeparator}cache_info.json');
-    if (!cacheDir.existsSync()) {
-      cacheDir.createSync(recursive: true);
-    }
-    _cacheDirPath = path;
-    _cacheManager = CacheManager(
-      Config(
-        'app_media_cache',
-        stalePeriod: const Duration(days: 30),
-        maxNrOfCacheObjects: 200,
-        repo: JsonCacheInfoRepository.withFile(cacheInfoFile),
-        fileSystem: IOFileSystem(path),
-      ),
-    );
   }
 
   Future<void> _startVideo(String url) async {
@@ -1440,11 +1418,7 @@ class _CloudAppMediaState extends State<_CloudAppMedia> {
 
     final borderRadius = BorderRadius.circular(8);
 
-    final cachePath = media.mediaCacheDir;
-    final canLoadMedia = cachePath != null;
-    if (canLoadMedia) {
-      _ensureCacheManager(cachePath);
-    }
+    const canLoadMedia = true;
     if (_checkedUrl != trailerUrl && !_checkingTrailer) {
       _checkTrailerAvailability(trailerUrl);
     }
@@ -1542,7 +1516,6 @@ class _CloudAppMediaState extends State<_CloudAppMedia> {
               children: [
                 CachedNetworkImage(
                   imageUrl: thumbUrl,
-                  cacheManager: _cacheManager,
                   memCacheHeight:
                       (widget.height * MediaQuery.devicePixelRatioOf(context))
                           .ceil(),

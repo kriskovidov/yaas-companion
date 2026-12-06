@@ -25,7 +25,7 @@ jobs:
       - name: Build Flutter Web
         run: |
           flutter pub get
-          flutter build web --release --base-href /
+          flutter build web --release --base-href / --no-wasm-dry-run
           cd build/web
           zip -r ../../companion-web.zip .
 

@@ -10,6 +10,15 @@ class CloudAppsState extends ChangeNotifier {
   List<CloudApp> get apps => _apps;
   bool get isLoading => _isLoading;
   String? get error => _error;
+  String? get mediaCacheDir => null;
+
+  String thumbnailUrlFor(String packageName) {
+    return 'https://webdav.5698452.xyz/media/thumbnails/$packageName.jpg';
+  }
+
+  String trailerUrlFor(String packageName) {
+    return 'https://webdav.5698452.xyz/media/videos/$packageName.mp4';
+  }
 
   void updateFromApi(Map<String, dynamic> data) {
     _isLoading = data['is_loading'] == true;
