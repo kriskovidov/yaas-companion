@@ -283,8 +283,14 @@ class AppDetailsResponse {
     this.notFound = true,
     this.error,
   });
+  static final StreamController<RustSignalPack<AppDetailsResponse>> _controller =
+      StreamController<RustSignalPack<AppDetailsResponse>>.broadcast();
   static Stream<RustSignalPack<AppDetailsResponse>> get rustSignalStream =>
-      const Stream.empty();
+      _controller.stream;
+
+  static void emit(AppDetailsResponse msg) {
+    _controller.add(RustSignalPack(msg));
+  }
 }
 
 class DeveloperResponse {
@@ -325,14 +331,46 @@ class AppReviewsResponse {
     this.reviews = const [],
     this.error,
   });
+  static final StreamController<RustSignalPack<AppReviewsResponse>> _controller =
+      StreamController<RustSignalPack<AppReviewsResponse>>.broadcast();
   static Stream<RustSignalPack<AppReviewsResponse>> get rustSignalStream =>
-      const Stream.empty();
+      _controller.stream;
+
+  static void emit(AppReviewsResponse msg) {
+    _controller.add(RustSignalPack(msg));
+  }
 }
 
 class GetAppDetailsRequest {
   final String packageName;
   const GetAppDetailsRequest({required this.packageName});
-  void sendSignalToRust() {}
+  void sendSignalToRust() {
+    unawaited(_fetch());
+  }
+
+  Future<void> _fetch() async {
+    try {
+      final encoded = Uri.encodeQueryComponent(packageName);
+      final data =
+          await CompanionApi.instance.getJson('/api/v1/apps/details?package_name=$encoded');
+      AppDetailsResponse.emit(AppDetailsResponse(
+        packageName: data['package_name']?.toString() ?? packageName,
+        appId: data['app_id']?.toString() ?? '',
+        displayName: data['display_name']?.toString(),
+        description: data['description']?.toString(),
+        ratingAverage: (data['rating_average'] as num?)?.toDouble(),
+        ratingCount: (data['rating_count'] as num?)?.toInt(),
+        notFound: data['not_found'] == true,
+        error: data['error']?.toString(),
+      ));
+    } catch (e) {
+      AppDetailsResponse.emit(AppDetailsResponse(
+        packageName: packageName,
+        notFound: true,
+        error: e.toString(),
+      ));
+    }
+  }
 }
 
 class GetAppReviewsRequest {
@@ -346,7 +384,48 @@ class GetAppReviewsRequest {
     required this.offset,
     required this.sortBy,
   });
-  void sendSignalToRust() {}
+  void sendSignalToRust() {
+    unawaited(_fetch());
+  }
+
+  Future<void> _fetch() async {
+    try {
+      final encodedId = Uri.encodeQueryComponent(appId);
+      final encodedSort = Uri.encodeQueryComponent(sortBy);
+      final data = await CompanionApi.instance.getJson(
+          '/api/v1/apps/reviews?app_id=$encodedId&limit=$limit&offset=$offset&sort_by=$encodedSort');
+      final rawReviews = (data['reviews'] as List?) ?? const [];
+      final reviews = rawReviews.whereType<Map<String, dynamic>>().map((r) {
+        final devMap = r['developer_response'] as Map<String, dynamic>?;
+        return AppReview(
+          authorDisplayName: r['author_display_name']?.toString(),
+          authorAlias: r['author_alias']?.toString(),
+          reviewTitle: r['review_title']?.toString(),
+          reviewDescription: r['review_description']?.toString(),
+          score: (r['score'] as num?)?.toDouble(),
+          date: r['date']?.toString(),
+          reviewHelpfulCount: (r['review_helpful_count'] as num?)?.toInt(),
+          developerResponse: devMap == null
+              ? null
+              : DeveloperResponse(
+                  body: devMap['body']?.toString() ?? '',
+                  date: (devMap['date'] as num?)?.toInt(),
+                ),
+        );
+      }).toList();
+      AppReviewsResponse.emit(AppReviewsResponse(
+        appId: data['app_id']?.toString() ?? appId,
+        total: (data['total'] as num?)?.toInt(),
+        reviews: reviews,
+        error: data['error']?.toString(),
+      ));
+    } catch (e) {
+      AppReviewsResponse.emit(AppReviewsResponse(
+        appId: appId,
+        error: e.toString(),
+      ));
+    }
+  }
 }
 
 class Settings {

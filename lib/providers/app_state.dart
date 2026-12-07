@@ -18,7 +18,7 @@ class AppState extends ChangeNotifier {
   int manageAppsCategoryIndex = 0;
   String manageAppsSortKey = 'name';
   bool manageAppsSortAscending = true;
-  bool manageAppsUpdatesFirst = true;
+  bool manageAppsUpdatesFirst = false;
   final Map<int, double> _manageScrollOffsets = {};
 
   void setActiveBackupName(String? name) {

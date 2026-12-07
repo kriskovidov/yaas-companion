@@ -81,19 +81,24 @@ class StatusBar extends StatelessWidget {
         ? l10n.statusDeviceInfoWireless(name, addr, trueSerial)
         : l10n.statusDeviceInfo(name, trueSerial);
 
-    final label = (Platform.isAndroid || MediaQuery.sizeOf(context).width < 680)
+    final label = MediaQuery.sizeOf(context).width < 680
         ? (isUsbBridge
             ? '$name · USB'
             : (displayWireless ? '$name · Wi-Fi' : '$name · USB'))
         : (displayWireless
-            ? '$name · $addr ($trueSerial)'
+            ? '$name · Wi-Fi ($trueSerial)'
             : isUsbBridge
                 ? '$name · USB ($trueSerial)'
-                : '$name · $addr');
+                : '$name · $trueSerial');
 
-    return _DeviceSwitcherLabel(
-      tooltip: tooltip,
-      label: label,
+    return Tooltip(
+      message: tooltip,
+      child: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: Theme.of(context).textTheme.bodyMedium,
+      ),
     );
   }
 
@@ -218,71 +223,39 @@ class StatusBar extends StatelessWidget {
     final hasRecentTasks = recentTasks.isNotEmpty;
     final failedCount = taskState.failedTaskCount;
 
-    if (Platform.isAndroid) {
-      final label = hasActiveTasks
-          ? l10n.activeTasks(activeTasks.length)
-          : failedCount > 0
-              ? l10n.failedTasks(failedCount)
-              : l10n.viewTasks;
-      final icon = hasActiveTasks
-          ? const SizedBox(
-              width: 14,
-              height: 14,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : Icon(
-              failedCount > 0
-                  ? Icons.error_outline
-                  : hasRecentTasks
-                      ? Icons.task_alt
-                      : Icons.check_circle_outline,
-              size: 16,
-              color: failedCount > 0
-                  ? Theme.of(context).colorScheme.error
-                  : Theme.of(context).colorScheme.onSurface,
-            );
+    final label = hasActiveTasks
+        ? l10n.activeTasks(activeTasks.length)
+        : failedCount > 0
+            ? l10n.failedTasks(failedCount)
+            : l10n.viewTasks;
+    final icon = hasActiveTasks
+        ? const SizedBox(
+            width: 16,
+            height: 16,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+        : Icon(
+            failedCount > 0
+                ? Icons.error_outline
+                : hasRecentTasks
+                    ? Icons.task_alt
+                    : Icons.check_circle_outline,
+            size: 18,
+            color: failedCount > 0
+                ? Theme.of(context).colorScheme.error
+                : Theme.of(context).colorScheme.onSurface,
+          );
 
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: FilledButton.tonalIcon(
-          style: FilledButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
-            minimumSize: const Size(0, 32),
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          ),
-          onPressed: () {
-            final isMobile =
-                Platform.isAndroid || MediaQuery.sizeOf(context).width < 680;
-            if (isMobile) {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => TaskListDialog(
-                    initialTabIndex: hasActiveTasks ? 0 : 1,
-                    asScreen: true,
-                  ),
-                ),
-              );
-            } else {
-              showDialog(
-                context: context,
-                builder: (context) => TaskListDialog(
-                  initialTabIndex: hasActiveTasks ? 0 : 1,
-                ),
-              );
-            }
-          },
-          icon: icon,
-          label: Text(label, style: const TextStyle(fontSize: 13)),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: FilledButton.tonalIcon(
+        style: FilledButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 0),
+          minimumSize: const Size(0, 34),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
-      );
-    }
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: () {
-          final isMobile =
-              Platform.isAndroid || MediaQuery.sizeOf(context).width < 680;
+        onPressed: () {
+          final isMobile = MediaQuery.sizeOf(context).width < 680;
           if (isMobile) {
             Navigator.of(context).push(
               MaterialPageRoute(
@@ -301,51 +274,8 @@ class StatusBar extends StatelessWidget {
             );
           }
         },
-        child: Row(
-          children: [
-            if (hasActiveTasks) ...[
-              SizedBox(
-                width: 16,
-                height: 16,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Text(l10n.activeTasks(activeTasks.length)),
-            ] else ...[
-              Icon(
-                failedCount > 0
-                    ? Icons.error_outline
-                    : hasRecentTasks
-                        ? Icons.task_alt
-                        : Icons.check_circle_outline,
-                size: 16,
-                color: failedCount > 0
-                    ? Theme.of(context).colorScheme.error
-                    : Theme.of(context).colorScheme.onSurface.withValues(
-                          alpha: hasRecentTasks ? 1.0 : 0.5,
-                        ),
-              ),
-              const SizedBox(width: 8),
-              if (failedCount > 0) ...[
-                Text(
-                  l10n.failedTasks(failedCount),
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.error,
-                  ),
-                ),
-              ] else ...[
-                Text(
-                  l10n.viewTasks,
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-              ],
-            ],
-          ],
-        ),
+        icon: icon,
+        label: Text(label, style: const TextStyle(fontSize: 13)),
       ),
     );
   }
@@ -355,11 +285,10 @@ class StatusBar extends StatelessWidget {
     return Consumer2<DeviceState, AdbStateProvider>(
       builder: (context, deviceState, adbState, _) {
         final l10n = AppLocalizations.of(context);
-        final isAndroid = Platform.isAndroid;
         return Container(
-          height: transparentHeader ? 40 : (isAndroid ? 40 : 24),
+          height: 44,
           padding: EdgeInsets.symmetric(
-            horizontal: transparentHeader ? 14 : (isAndroid ? 12 : 8),
+            horizontal: transparentHeader ? 14 : 12,
           ),
           decoration: transparentHeader
               ? null
@@ -399,14 +328,10 @@ class StatusBar extends StatelessWidget {
                     l10n.noDeviceConnected,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: isAndroid
-                        ? TextStyle(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .onSurfaceVariant,
-                            fontSize: 12,
-                          )
-                        : null,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      fontSize: 12,
+                    ),
                   ),
                 ),
               ],

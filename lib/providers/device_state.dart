@@ -62,13 +62,33 @@ class DeviceState extends ChangeNotifier {
     final packages = installedRaw
         .whereType<Map<String, dynamic>>()
         .map(
-          (p) => InstalledPackage(
-            packageName: p['package_name']?.toString() ?? '',
-            label: p['label']?.toString() ?? '',
-            versionName: p['version_name']?.toString() ?? '',
-            versionCode: Uint64.fromInt(
-                (p['version_code'] as num?)?.toInt() ?? 0),
-          ),
+          (p) {
+            final sizeMap = p['size'] as Map<String, dynamic>?;
+            return InstalledPackage(
+              packageName: p['package_name']?.toString() ?? '',
+              label: p['label']?.toString() ?? '',
+              versionName: p['version_name']?.toString() ?? '',
+              versionCode:
+                  Uint64.fromInt((p['version_code'] as num?)?.toInt() ?? 0),
+              size: sizeMap == null
+                  ? const AppSize(
+                      app: Uint64(0),
+                      data: Uint64(0),
+                      cache: Uint64(0),
+                    )
+                  : AppSize(
+                      app: Uint64.fromInt(
+                          (sizeMap['app'] as num?)?.toInt() ?? 0),
+                      data: Uint64.fromInt(
+                          (sizeMap['data'] as num?)?.toInt() ?? 0),
+                      cache: Uint64.fromInt(
+                          (sizeMap['cache'] as num?)?.toInt() ?? 0),
+                    ),
+              vr: p['vr'] as bool? ?? false,
+              system: p['system'] as bool? ?? false,
+              launchable: p['launchable'] as bool? ?? false,
+            );
+          },
         )
         .toList();
 
@@ -76,15 +96,59 @@ class DeviceState extends ChangeNotifier {
       for (final pkg in packages) pkg.packageName: pkg,
     };
 
+    ControllerInfo? parseController(dynamic raw) {
+      if (raw is! Map<String, dynamic>) return null;
+      final statusStr = raw['status']?.toString() ?? 'unknown';
+      final status = switch (statusStr) {
+        'active' => const ControllerStatusActive(),
+        'disabled' => const ControllerStatusDisabled(),
+        'searching' => const ControllerStatusSearching(),
+        'inactive' => const ControllerStatusInactive(),
+        _ => ControllerStatusUnknown(value: statusStr),
+      };
+      return ControllerInfo(
+        status: status,
+        batteryLevel: (raw['battery_level'] as num?)?.toInt() ?? 0,
+      );
+    }
+
+    final controllersMap = status['controllers'] as Map<String, dynamic>?;
+    final controllers = controllersMap == null
+        ? const ControllersInfo()
+        : ControllersInfo(
+            left: parseController(controllersMap['left']),
+            right: parseController(controllersMap['right']),
+          );
+
+    final spaceMap = status['space_info'] as Map<String, dynamic>?;
+    final spaceInfo = spaceMap == null
+        ? null
+        : SpaceInfo(
+            total: Uint64.fromInt((spaceMap['total'] as num?)?.toInt() ?? 0),
+            available:
+                Uint64.fromInt((spaceMap['available'] as num?)?.toInt() ?? 0),
+            used: Uint64.fromInt((spaceMap['used'] as num?)?.toInt() ?? 0),
+          );
+
     final serial = status['device_serial']?.toString() ?? '';
+    final trueSerialRaw = status['true_serial']?.toString();
+    final trueSerial =
+        (trueSerialRaw != null && trueSerialRaw.isNotEmpty) ? trueSerialRaw : serial;
+
     _device = AdbDevice(
       name: status['device_name']?.toString(),
       serial: serial,
-      trueSerial: serial,
+      trueSerial: trueSerial,
       isWireless: status['is_wireless'] == true,
       product: 'eureka',
       batteryLevel: (status['battery_level'] as num?)?.toInt() ?? 0,
       isCharging: status['is_charging'] as bool?,
+      controllers: controllers,
+      spaceInfo: spaceInfo,
+      guardianPaused: status['guardian_paused'] as bool?,
+      usbSpeed: status['usb_speed']?.toString(),
+      storageConnected: status['storage_connected'] as bool?,
+      proximityDisabled: status['proximity_disabled'] as bool?,
       installedPackages: packages,
     );
     notifyListeners();

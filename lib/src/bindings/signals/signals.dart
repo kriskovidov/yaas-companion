@@ -126,6 +126,34 @@ class AdbRequest {
           'package_name': packageName,
           'skip_backup': skipBackup,
         });
+      case AdbCommandLaunchApp(:final value):
+        CompanionApi.instance.postJson('/api/v1/device/command', {
+          'command': 'launch_app',
+          'package_name': value,
+          'command_key': commandKey,
+        });
+      case AdbCommandForceStopApp(:final value):
+        CompanionApi.instance.postJson('/api/v1/device/command', {
+          'command': 'force_stop_app',
+          'package_name': value,
+          'command_key': commandKey,
+        });
+      case AdbCommandSetGuardianPaused(:final value):
+        CompanionApi.instance.postJson('/api/v1/device/command', {
+          'command': value ? 'guardian_pause' : 'guardian_resume',
+          'command_key': commandKey,
+        });
+      case AdbCommandSetProximitySensor(:final enabled, :final durationMs):
+        CompanionApi.instance.postJson('/api/v1/device/command', {
+          'command': enabled ? 'proximity_enable' : 'proximity_disable',
+          if (durationMs != null) 'duration_ms': durationMs.toInt(),
+          'command_key': commandKey,
+        });
+      case AdbCommandRefreshPackages():
+        CompanionApi.instance.postJson('/api/v1/device/command', {
+          'command': 'refresh_packages',
+          'command_key': commandKey,
+        });
       default:
         break;
     }

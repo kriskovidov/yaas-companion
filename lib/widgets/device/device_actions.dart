@@ -50,24 +50,6 @@ class DeviceActionsCard extends StatelessWidget {
                 child: _StorageConnectionToggle(),
               );
             }),
-
-            Builder(builder: (context) {
-              final device = context.watch<DeviceState>();
-              if (!device.isConnected) return const SizedBox.shrink();
-              return Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _WirelessAdbToggle(
-                      key: ValueKey(device.deviceTrueSerial),
-                    ),
-                    const SizedBox(height: 12),
-                    const _NativeCastingAction(),
-                  ],
-                ),
-              );
-            }),
           ],
         ),
       ),
