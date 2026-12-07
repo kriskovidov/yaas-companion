@@ -339,7 +339,11 @@ class _BatteryCard extends StatelessWidget {
         isActive: true,
       ),
       (
-        title: compact ? 'Левый' : l10n.leftController,
+        title: compact
+            ? (Localizations.localeOf(context).languageCode == 'ru'
+                ? 'Левый'
+                : 'Left')
+            : l10n.leftController,
         asset: 'controller_l',
         level: device.leftController?.batteryLevel,
         status: device.controllerStatusString(context, device.leftController),
@@ -347,7 +351,11 @@ class _BatteryCard extends StatelessWidget {
         isActive: device.leftController?.status is ControllerStatusActive,
       ),
       (
-        title: compact ? 'Правый' : l10n.rightController,
+        title: compact
+            ? (Localizations.localeOf(context).languageCode == 'ru'
+                ? 'Правый'
+                : 'Right')
+            : l10n.rightController,
         asset: 'controller_r',
         level: device.rightController?.batteryLevel,
         status: device.controllerStatusString(context, device.rightController),
