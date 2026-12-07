@@ -72,9 +72,9 @@ class DeviceState extends ChangeNotifier {
                   Uint64.fromInt((p['version_code'] as num?)?.toInt() ?? 0),
               size: sizeMap == null
                   ? const AppSize(
-                      app: Uint64(0),
-                      data: Uint64(0),
-                      cache: Uint64(0),
+                      app: Uint64.zero,
+                      data: Uint64.zero,
+                      cache: Uint64.zero,
                     )
                   : AppSize(
                       app: Uint64.fromInt(
@@ -104,7 +104,7 @@ class DeviceState extends ChangeNotifier {
         'disabled' => const ControllerStatusDisabled(),
         'searching' => const ControllerStatusSearching(),
         'inactive' => const ControllerStatusInactive(),
-        _ => ControllerStatusUnknown(value: statusStr),
+        _ => ControllerStatusUnknown(statusStr),
       };
       return ControllerInfo(
         status: status,
